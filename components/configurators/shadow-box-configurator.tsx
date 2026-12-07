@@ -10,6 +10,14 @@ import { Label } from "@/components/ui/label"
 import { useCart } from "@/components/cart-context"
 import { usePhotos } from "@/lib/photos-context"
 import { useI18n } from "@/lib/i18n"
+import {
+  SHADOW_BOX_BASE_PRICE,
+  SHADOW_BOX_LIGHTS_PRICE,
+  SHADOW_BOX_MAX_PHOTOS,
+  SHADOW_BOX_PHOTOS_FEW_PRICE,
+  SHADOW_BOX_PHOTOS_MANY_PRICE,
+  getShadowBoxPrice,
+} from "@/lib/pricing"
 
 const SHAPES = [
   { id: "heart",     labelEn: "Heart",         labelEs: "Corazón",          emoji: "❤️" },
@@ -29,11 +37,10 @@ const COLORS = [
   { id: "multicolor", labelEn: "Multicolor", labelEs: "Multicolor", hex: "multicolor" },
 ]
 
-const BASE_PRICE = 50
-const LIGHTS_PRICE = 15
-const PHOTOS_FEW_PRICE = 10   // 1–5 photos
-const PHOTOS_MANY_PRICE = 15  // 6–15 photos
-const MAX_PHOTOS = 15
+const LIGHTS_PRICE = SHADOW_BOX_LIGHTS_PRICE
+const PHOTOS_FEW_PRICE = SHADOW_BOX_PHOTOS_FEW_PRICE
+const PHOTOS_MANY_PRICE = SHADOW_BOX_PHOTOS_MANY_PRICE
+const MAX_PHOTOS = SHADOW_BOX_MAX_PHOTOS
 
 
 export function ShadowBoxConfigurator() {
@@ -53,10 +60,7 @@ export function ShadowBoxConfigurator() {
   const [adding, setAdding] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const photosAddon = photoFiles.length === 0 ? 0
-    : photoFiles.length <= 5 ? PHOTOS_FEW_PRICE
-    : PHOTOS_MANY_PRICE
-  const total = BASE_PRICE + (lights ? LIGHTS_PRICE : 0) + photosAddon
+  const total = getShadowBoxPrice(lights, photoFiles.length)
 
   const handleFiles = (files: FileList | null) => {
     if (!files) return
@@ -98,6 +102,7 @@ export function ShadowBoxConfigurator() {
           image: "/Images/mom-shadow-box-roses.jpeg",
           category: "Custom",
           description: customization,
+          config: { kind: "shadow-box", lights, photoCount: photoFiles.length },
         },
         customization
       )
@@ -330,7 +335,7 @@ export function ShadowBoxConfigurator() {
             <div className="space-y-2 border-t border-border pt-4">
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">{es ? "Precio base" : "Base price"}</span>
-                <span>${BASE_PRICE}</span>
+                <span>${SHADOW_BOX_BASE_PRICE}</span>
               </div>
               {lights && (
                 <div className="flex justify-between text-sm">
@@ -343,7 +348,7 @@ export function ShadowBoxConfigurator() {
                   <span className="text-muted-foreground">
                     {photoFiles.length} {es ? "foto(s)" : "photo(s)"}
                   </span>
-                  <span>+${photosAddon}</span>
+                  <span>+${total - SHADOW_BOX_BASE_PRICE - (lights ? LIGHTS_PRICE : 0)}</span>
                 </div>
               )}
               <div className="flex justify-between border-t border-border pt-3 mt-3">

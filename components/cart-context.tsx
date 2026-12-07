@@ -1,6 +1,7 @@
 "use client"
 
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react"
+import { MAX_LINE_QUANTITY, type PricedConfig } from "@/lib/pricing"
 
 export interface Product {
   id: string
@@ -9,6 +10,9 @@ export interface Product {
   image: string
   category: string
   description: string
+  // Options that determine the price of a configurator item; the server
+  // recomputes the price from these (see lib/pricing.ts).
+  config?: PricedConfig
 }
 
 export interface CartItem extends Product {
@@ -20,8 +24,8 @@ export interface CartItem extends Product {
 interface CartContextType {
   items: CartItem[]
   addToCart: (product: Product, customization?: string, photos?: string[]) => void
-  removeFromCart: (id: string) => void
-  updateQuantity: (id: string, quantity: number) => void
+  removeFromCart: (id: string, customization?: string) => void
+  updateQuantity: (id: string, quantity: number, customization?: string) => void
   clearCart: () => void
   totalItems: number
   totalPrice: number
@@ -53,7 +57,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (existing) {
         return prev.map((item) =>
           item.id === product.id && item.customization === customization
-            ? { ...item, quantity: item.quantity + 1 }
+            ? { ...item, quantity: Math.min(item.quantity + 1, MAX_LINE_QUANTITY) }
             : item
         )
       }
@@ -61,19 +65,31 @@ export function CartProvider({ children }: { children: ReactNode }) {
     })
   }
 
-  const removeFromCart = (id: string) => {
-    setItems((prev) => prev.filter((item) => item.id !== id))
+  // A cart line is identified by id + customization: the same product with two
+  // different personalizations is two separate lines.
+  const removeFromCart = (id: string, customization?: string) => {
+    setItems((prev) => prev.filter((item) => !(item.id === id && item.customization === customization)))
   }
 
-  const updateQuantity = (id: string, quantity: number) => {
+  const updateQuantity = (id: string, quantity: number, customization?: string) => {
     if (quantity <= 0) {
-      removeFromCart(id)
+      removeFromCart(id, customization)
       return
     }
-    setItems((prev) => prev.map((item) => (item.id === id ? { ...item, quantity } : item)))
+    const capped = Math.min(quantity, MAX_LINE_QUANTITY)
+    setItems((prev) =>
+      prev.map((item) =>
+        item.id === id && item.customization === customization ? { ...item, quantity: capped } : item
+      )
+    )
   }
 
   const clearCart = () => {
+    // Also wipe storage directly: on the success page this can run before the
+    // provider has hydrated, and the saved cart would otherwise be restored.
+    try {
+      localStorage.removeItem("wemark-cart")
+    } catch {}
     setItems([])
   }
 

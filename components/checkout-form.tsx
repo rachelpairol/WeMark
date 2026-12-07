@@ -17,7 +17,8 @@ import { useRouter } from "next/navigation"
 export function CheckoutForm() {
   const { items, totalPrice } = useCart()
   const { photos, clearPhotos } = usePhotos()
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
+  const es = locale === "es"
   const router = useRouter()
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [uploadStatus, setUploadStatus] = useState<string | null>(null)
@@ -57,14 +58,25 @@ export function CheckoutForm() {
       // Upload photos to Cloudinary if any
       let driveFolderUrl: string | null = null
       if (photos.length > 0) {
-        setUploadStatus(`Uploading ${photos.length} photo(s)...`)
-        const uploadData = new FormData()
-        uploadData.append("customerName", `${customerInfo.firstName} ${customerInfo.lastName}`)
-        photos.forEach(f => uploadData.append("files", f))
-        const uploadRes = await fetch("/api/upload", { method: "POST", body: uploadData })
-        const uploadJson = await uploadRes.json()
-        driveFolderUrl = uploadJson.folderUrl || null
-        clearPhotos()
+        const uploadFailed = es
+          ? "No pudimos subir tus archivos. Intenta de nuevo o escríbenos a we.mark026@gmail.com."
+          : "We couldn't upload your files. Please try again or email us at we.mark026@gmail.com."
+
+        // One file per request: keeps each request under the hosting body-size
+        // limit, and a failure never lets the order go through without its files.
+        for (let i = 0; i < photos.length; i++) {
+          setUploadStatus(
+            es ? `Subiendo archivo ${i + 1} de ${photos.length}...` : `Uploading file ${i + 1} of ${photos.length}...`
+          )
+          const uploadData = new FormData()
+          uploadData.append("customerName", `${customerInfo.firstName} ${customerInfo.lastName}`)
+          uploadData.append("startIndex", String(i + 1))
+          uploadData.append("files", photos[i])
+          const uploadRes = await fetch("/api/upload", { method: "POST", body: uploadData })
+          const uploadJson = await uploadRes.json().catch(() => null)
+          if (!uploadRes.ok || !uploadJson?.folderUrl) throw new Error(uploadFailed)
+          driveFolderUrl = uploadJson.folderUrl
+        }
         setUploadStatus(null)
       }
 
@@ -77,6 +89,7 @@ export function CheckoutForm() {
       const data = await response.json()
       if (!response.ok) throw new Error(data.error || "Something went wrong")
 
+      clearPhotos()
       window.location.href = data.url
     } catch (err) {
       setUploadStatus(null)
@@ -165,7 +178,9 @@ export function CheckoutForm() {
             </h2>
             <p className="flex items-center gap-2 text-sm text-muted-foreground">
               <Lock className="h-4 w-4 text-primary shrink-0" />
-              Your payment details are entered securely on the next step, powered by Stripe.
+              {es
+                ? "Ingresarás los datos de pago de forma segura en el siguiente paso, con Stripe."
+                : "Your payment details are entered securely on the next step, powered by Stripe."}
             </p>
           </div>
 
@@ -178,7 +193,7 @@ export function CheckoutForm() {
         <div className="lg:col-span-1">
           <div className="sticky top-24 rounded-lg border border-border bg-card p-6">
             <h2 className="font-serif text-xl font-semibold text-foreground">
-              Order Summary
+              {t("cart.orderSummary")}
             </h2>
             <div className="mt-4 space-y-3">
               {items.map((item) => (
@@ -200,7 +215,7 @@ export function CheckoutForm() {
                       {item.name}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      Qty: {item.quantity}
+                      {t("checkout.qty")} {item.quantity}
                     </p>
                   </div>
                   <span className="text-sm font-medium text-foreground">
@@ -211,16 +226,16 @@ export function CheckoutForm() {
             </div>
             <div className="mt-6 space-y-2 border-t border-border pt-4">
               <div className="flex justify-between text-sm">
-                <span className="text-muted-foreground">Subtotal</span>
+                <span className="text-muted-foreground">{t("cart.subtotal")}</span>
                 <span className="text-foreground">${totalPrice.toFixed(2)}</span>
               </div>
               <div className="flex justify-between text-sm">
-                <span className="text-muted-foreground">Shipping</span>
-                <span className="text-foreground">{shipping === 0 ? "Free" : `$${shipping.toFixed(2)}`}</span>
+                <span className="text-muted-foreground">{t("cart.shipping")}</span>
+                <span className="text-foreground">{shipping === 0 ? t("cart.shippingFree") : `$${shipping.toFixed(2)}`}</span>
               </div>
               <div className="border-t border-border pt-2">
                 <div className="flex justify-between">
-                  <span className="font-serif font-semibold text-foreground">Total</span>
+                  <span className="font-serif font-semibold text-foreground">{t("cart.total")}</span>
                   <span className="font-serif text-xl font-bold text-foreground">
                     ${total.toFixed(2)}
                   </span>
@@ -234,7 +249,9 @@ export function CheckoutForm() {
               disabled={isSubmitting}
             >
               <Lock className="h-4 w-4" />
-              {uploadStatus ?? (isSubmitting ? "Redirecting to payment..." : "Proceed to Payment")}
+              {uploadStatus ?? (isSubmitting
+                ? (es ? "Redirigiendo al pago..." : "Redirecting to payment...")
+                : (es ? "Continuar al Pago" : "Proceed to Payment"))}
             </Button>
           </div>
         </div>
