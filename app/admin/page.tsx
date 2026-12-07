@@ -4,12 +4,20 @@ import { useRouter } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
 import {
-  Calculator, ExternalLink, LogOut, ShoppingBag,
+  Calculator, ExternalLink, FileText, KeyRound, LogOut, ShoppingBag,
   Image as ImageIcon, BarChart3, Settings, Package,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const tools = [
+  {
+    icon: FileText,
+    title: "Cotizaciones",
+    description: "Crea links de pago (anticipo o completo) para pedidos por WhatsApp.",
+    href: "/admin/quotes",
+    internal: true,
+    color: "bg-pink-50 text-pink-600 dark:bg-pink-950 dark:text-pink-400",
+  },
   {
     icon: Calculator,
     title: "Pricing Calculator",
@@ -49,6 +57,14 @@ const tools = [
     href: "/shop",
     internal: true,
     color: "bg-green-50 text-green-600 dark:bg-green-950 dark:text-green-400",
+  },
+  {
+    icon: KeyRound,
+    title: "Cambiar contraseña",
+    description: "Elige una contraseña nueva para entrar al panel.",
+    href: "/admin/account",
+    internal: true,
+    color: "bg-violet-50 text-violet-600 dark:bg-violet-950 dark:text-violet-400",
   },
 ]
 
