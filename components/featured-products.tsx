@@ -102,7 +102,7 @@ export function FeaturedProducts() {
             return (
               <div key={s.id} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-[4px] hover:shadow-xl">
                 <Link href={`/shop#${s.id}`} className="relative aspect-[4/4.2] overflow-hidden bg-muted">
-                  <ServiceImage src={s.image} alt={es ? s.nameEs : s.name} es={es} />
+                  <ServiceImage src={s.image} alt={es ? s.nameEs : s.name} es={es} illustrative={s.illustrative} />
                   <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/5" />
                 </Link>
                 <div className="flex flex-1 flex-col p-5">

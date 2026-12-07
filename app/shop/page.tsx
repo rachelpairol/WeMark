@@ -87,7 +87,7 @@ function CategoryCard({
   return (
     <div id={entry.id} className={`${CARD_CLASS} ${isConfigurator ? "border-primary/30" : "border-border"}`}>
       <div className="relative aspect-[4/3] overflow-hidden bg-secondary/20">
-        <ServiceImage src={service.image} alt={name} es={es} />
+        <ServiceImage src={service.image} alt={name} es={es} illustrative={service.illustrative} />
         {isConfigurator && priceFrom && (
           <span className="absolute right-3 top-3 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white">
             {es ? `Desde $${priceFrom}` : `From $${priceFrom}`}

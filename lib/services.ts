@@ -6,6 +6,8 @@ export interface Service {
   descriptionEs: string
   /** Omit until there is a real photo: the shop shows a decorated placeholder. */
   image?: string
+  /** The image is a drawing, not a photo of our work: shown with an "illustrative" label. */
+  illustrative?: boolean
   details: string[]
   detailsEs: string[]
   formFields: {
@@ -79,6 +81,8 @@ export const services: Service[] = [
     nameEs: "Recuerditos para Eventos",
     description: "Personalized favors for baby showers, baptisms, birthdays, weddings and quinceañeras: little boxes, bags, tags, toppers and thank-you cards that match your theme.",
     descriptionEs: "Recuerditos personalizados para baby shower, bautizos, cumpleaños, bodas y quinceañeras: cajitas, bolsitas, etiquetas, toppers y tarjetitas de agradecimiento con el tema de tu evento.",
+    image: "/Images/recuerditos-baby-shower.webp",
+    illustrative: true,
     details: [
       "Designed around your theme & colors",
       "Boxes, bags, tags & toppers",
