@@ -4,7 +4,8 @@ export interface Service {
   nameEs: string
   description: string
   descriptionEs: string
-  image: string
+  /** Omit until there is a real photo: the shop shows a decorated placeholder. */
+  image?: string
   details: string[]
   detailsEs: string[]
   formFields: {
@@ -18,6 +19,115 @@ export interface Service {
 }
 
 export const services: Service[] = [
+  // ── Personalized gifts ────────────────────────────────────────────────────
+  {
+    id: "surprise-gifts",
+    name: "Surprise Breakfasts & Gifts",
+    nameEs: "Desayunos y Regalos Sorpresa",
+    description: "Surprise breakfast trays and gift sets with balloon décor, plush toys and personalized details. For birthdays, anniversaries and special dates — for him, for her, for anyone.",
+    descriptionEs: "Desayunos sorpresa y sets de regalo con globos, peluches y detalles personalizados. Para cumpleaños, aniversarios y fechas especiales — para él, para ella, para quien quieras sorprender.",
+    image: "/Images/regalos-sorpresa.png",
+    details: [
+      "Surprise breakfast trays",
+      "Personalized balloons & bubble balloons",
+      "Custom-named plush toys",
+      "Pickup or delivery available",
+    ],
+    detailsEs: [
+      "Bandejas de desayuno sorpresa",
+      "Globos y globo burbuja personalizados",
+      "Peluches personalizados con nombre",
+      "Pickup o delivery disponible",
+    ],
+    formFields: [
+      { key: "occasion", label: "Occasion", labelEs: "Ocasión", type: "select", options: ["Birthday / Cumpleaños", "Anniversary / Aniversario", "For Him / Para Él", "Special Date / Fecha Especial", "Other / Otro"], required: true },
+      { key: "type", label: "What would you like included?", labelEs: "¿Qué te gustaría incluir?", type: "select", options: ["Breakfast tray / Bandeja de desayuno", "Balloon décor / Globos", "Plush toy / Peluche personalizado", "A mix of everything / Combinación"], required: true },
+      { key: "personalization", label: "Name(s) or message to personalize", labelEs: "Nombre(s) o mensaje para personalizar", type: "text", required: true },
+      { key: "fulfillment", label: "Pickup or delivery?", labelEs: "¿Pickup o delivery?", type: "select", options: ["Pickup", "Delivery"], required: true },
+      { key: "details", label: "Tell us more — date, colors, theme, budget", labelEs: "Cuéntanos más — fecha, colores, tema, presupuesto", type: "textarea" },
+    ],
+  },
+  {
+    id: "cards-invitations",
+    name: "Cards & Invitations",
+    nameEs: "Tarjetas e Invitaciones",
+    description: "Handmade greeting cards, pop-up cards, invitations and thank-you cards with custom phrases, names and matching envelopes.",
+    descriptionEs: "Tarjetas hechas a mano, tarjetas pop-up, invitaciones y tarjetas de agradecimiento con frases y nombres a tu gusto, y sobres a juego.",
+    image: "/Images/papeleria.jpg.jpeg",
+    details: [
+      "Birthday, love & special-date cards",
+      "Invitations for any event",
+      "Thank-you cards & matching envelopes",
+      "Single pieces or bulk orders",
+    ],
+    detailsEs: [
+      "Tarjetas de cumpleaños, amor y fechas especiales",
+      "Invitaciones para cualquier evento",
+      "Tarjetas de agradecimiento y sobres a juego",
+      "Por pieza o en cantidad",
+    ],
+    formFields: [
+      { key: "type", label: "What do you need?", labelEs: "¿Qué necesitas?", type: "select", options: ["Greeting card / Tarjeta de regalo", "Pop-up / 3D card / Tarjeta pop-up", "Invitations / Invitaciones", "Thank-you cards / Tarjetas de agradecimiento", "Custom envelopes / Sobres personalizados", "Other / Otro"], required: true },
+      { key: "quantity", label: "Quantity", labelEs: "Cantidad", type: "number", required: true },
+      { key: "occasion", label: "Event or occasion", labelEs: "Evento u ocasión", type: "text", required: true },
+      { key: "details", label: "Text, names, colors and date needed", labelEs: "Texto, nombres, colores y para qué fecha la necesitas", type: "textarea", required: true },
+    ],
+  },
+  {
+    id: "event-favors",
+    name: "Event Favors",
+    nameEs: "Recuerditos para Eventos",
+    description: "Personalized favors for baby showers, baptisms, birthdays, weddings and quinceañeras: little boxes, bags, tags, toppers and thank-you cards that match your theme.",
+    descriptionEs: "Recuerditos personalizados para baby shower, bautizos, cumpleaños, bodas y quinceañeras: cajitas, bolsitas, etiquetas, toppers y tarjetitas de agradecimiento con el tema de tu evento.",
+    details: [
+      "Designed around your theme & colors",
+      "Boxes, bags, tags & toppers",
+      "Priced per unit — from 12 pieces",
+      "Ready before your event",
+    ],
+    detailsEs: [
+      "Diseñados con el tema y colores de tu evento",
+      "Cajitas, bolsitas, etiquetas y toppers",
+      "Precio por unidad — desde 12 piezas",
+      "Listos antes de tu evento",
+    ],
+    formFields: [
+      { key: "event", label: "Event", labelEs: "Evento", type: "select", options: ["Baby Shower", "Baptism / Bautizo", "Birthday / Cumpleaños", "Wedding / Boda", "Quinceañera", "Graduation / Graduación", "Other / Otro"], required: true },
+      { key: "type", label: "What kind of favor?", labelEs: "¿Qué tipo de recuerdito?", type: "select", options: ["Little boxes / Cajitas", "Bags / Bolsitas", "Tags & toppers / Etiquetas y toppers", "Thank-you cards / Tarjetitas", "Not sure, recommend me / No sé, recomiéndame"], required: true },
+      { key: "quantity", label: "How many guests / pieces? (min. 12)", labelEs: "¿Cuántos invitados / piezas? (mín. 12)", type: "number", required: true },
+      { key: "date", label: "Event date", labelEs: "Fecha del evento", type: "text", required: true },
+      { key: "details", label: "Theme, colors, names and ideas", labelEs: "Tema, colores, nombres e ideas", type: "textarea" },
+    ],
+  },
+  {
+    id: "gift-boxes",
+    name: "Gift Boxes & Envelopes",
+    nameEs: "Cajas y Sobres Personalizados",
+    description: "Gift boxes, envelopes and bags personalized with phrases, names and decoration — ready to fill and give.",
+    descriptionEs: "Cajas de regalo, sobres y bolsas personalizadas con frases, nombres y decoración — listas para llenar y regalar.",
+    image: "/Images/cajas.jpg.jpeg",
+    details: [
+      "Personalized phrases & names",
+      "Boxes, envelopes & gift bags",
+      "We provide the box or use yours",
+      "Wrapped & ready to gift",
+    ],
+    detailsEs: [
+      "Frases y nombres personalizados",
+      "Cajas, sobres y bolsas de regalo",
+      "Proveemos la caja o usamos la tuya",
+      "Lista para regalar con presentación elegante",
+    ],
+    formFields: [
+      { key: "product", label: "What do you need?", labelEs: "¿Qué necesitas?", type: "select", options: ["Gift box / Caja de regalo", "Envelope / Sobre decorado", "Gift bag / Bolsa de regalo", "Box with gifts inside / Caja con regalos adentro"], required: true },
+      { key: "occasion", label: "Occasion", labelEs: "Ocasión", type: "select", options: ["Birthday / Cumpleaños", "Anniversary / Aniversario", "Baby Shower", "Graduation / Graduación", "Other / Otro"], required: true },
+      { key: "hasBox", label: "Do you have the box or need us to provide it?", labelEs: "¿Tienes la caja o la proveemos nosotros?", type: "select", options: ["I have my own / Tengo la mía", "Please provide it / Proveerla ustedes"], required: true },
+      { key: "phrase", label: "Phrase or message to personalize", labelEs: "Frase o mensaje para personalizar", type: "textarea", required: true },
+      { key: "details", label: "Colors, theme or additional ideas", labelEs: "Colores, tema o ideas adicionales", type: "textarea" },
+    ],
+  },
+
+  // ── For businesses ────────────────────────────────────────────────────────
   {
     id: "business-cards",
     name: "Business Cards",
@@ -45,6 +155,32 @@ export const services: Service[] = [
     ],
   },
   {
+    id: "logo-printing",
+    name: "Stickers, Logos & Labels",
+    nameEs: "Stickers, Logos y Etiquetas",
+    description: "Your logo or design cut on vinyl or sticker paper: brand stickers to seal boxes and envelopes, thank-you labels and product tags.",
+    descriptionEs: "Tu logo o diseño cortado en vinyl o papel sticker: stickers de marca para cerrar cajas y sobres, etiquetas de agradecimiento y de producto.",
+    image: "/Images/logos.jpg",
+    details: [
+      "Brand stickers for boxes & envelopes",
+      "Thank-you & product labels",
+      "Regular & textile vinyl",
+      "Custom sizes, colors & quantities",
+    ],
+    detailsEs: [
+      "Stickers de marca para cajas y sobres",
+      "Etiquetas de agradecimiento y de producto",
+      "Vinyl regular y textil",
+      "Tamaños, colores y cantidades a tu medida",
+    ],
+    formFields: [
+      { key: "type", label: "What do you need?", labelEs: "¿Qué necesitas?", type: "select", options: ["Logo on vinyl", "Brand stickers / Thank-you stickers", "Product labels / Etiquetas", "Textile vinyl (for clothing)", "Other"], required: true },
+      { key: "quantity", label: "Quantity", labelEs: "Cantidad", type: "number", required: true },
+      { key: "size", label: "Approximate size (e.g. 2×2 inches)", labelEs: "Tamaño aproximado (ej. 2×2 pulgadas)", type: "text" },
+      { key: "design", label: "Describe your design or logo — or share a link to your file", labelEs: "Describe tu diseño o logo — o comparte un link a tu archivo", type: "textarea", required: true },
+    ],
+  },
+  {
     id: "custom-tshirts",
     name: "Custom T-Shirts",
     nameEs: "Camisetas Personalizadas",
@@ -68,111 +204,6 @@ export const services: Service[] = [
       { key: "sizes", label: "Sizes needed (e.g. S×2, M×1, L×3)", labelEs: "Tallas necesarias (ej. S×2, M×1, L×3)", type: "text", required: true },
       { key: "shirtColor", label: "T-shirt color(s)", labelEs: "Color(es) de camiseta", type: "text", required: true },
       { key: "design", label: "Describe your design, phrase or logo", labelEs: "Describe tu diseño, frase o logo", type: "textarea", required: true },
-    ],
-  },
-  {
-    id: "gift-boxes",
-    name: "Gift Boxes",
-    nameEs: "Cajas de Regalo",
-    description: "Personalized gift boxes for birthdays and special occasions. Custom phrases, decoration and wrapping.",
-    descriptionEs: "Cajas de regalo personalizadas para cumpleaños y ocasiones especiales. Frases, decoración y presentación a tu gusto.",
-    image: "/Images/cajas.jpg.jpeg",
-    details: [
-      "Personalized phrases & decoration",
-      "We provide the box or use yours",
-      "Perfect for birthdays & celebrations",
-      "Beautifully wrapped & ready to gift",
-    ],
-    detailsEs: [
-      "Frases y decoración personalizadas",
-      "Proveemos la caja o usamos la tuya",
-      "Ideal para cumpleaños y celebraciones",
-      "Lista para regalar con presentación elegante",
-    ],
-    formFields: [
-      { key: "occasion", label: "Occasion", labelEs: "Ocasión", type: "select", options: ["Birthday / Cumpleaños", "Anniversary / Aniversario", "Baby Shower", "Graduation / Graduación", "Other / Otro"], required: true },
-      { key: "hasBox", label: "Do you have the box or need us to provide it?", labelEs: "¿Tienes la caja o la proveemos nosotros?", type: "select", options: ["I have my own box / Tengo mi caja", "Please provide the box / Proveer la caja"], required: true },
-      { key: "phrase", label: "Phrase or message to personalize", labelEs: "Frase o mensaje para personalizar", type: "textarea", required: true },
-      { key: "details", label: "Colors, theme or additional ideas", labelEs: "Colores, tema o ideas adicionales", type: "textarea" },
-    ],
-  },
-  {
-    id: "logo-printing",
-    name: "Logos, Vinyl & Stickers",
-    nameEs: "Logos, Vinyl y Stickers",
-    description: "Cut your logo or design on vinyl or sticker paper. Perfect for brand stickers to seal boxes, envelopes or as thank-you labels.",
-    descriptionEs: "Corta tu logo o diseño en vinyl o papel sticker. Ideal para stickers de marca para cerrar cajas, sobres o como etiquetas de agradecimiento.",
-    image: "/Images/logos.jpg",
-    details: [
-      "Regular & textile vinyl",
-      "Brand stickers for boxes & envelopes",
-      "Thank-you stickers & custom labels",
-      "Custom sizes, colors & quantities",
-    ],
-    detailsEs: [
-      "Vinyl regular y textil",
-      "Stickers de marca para cajas y sobres",
-      "Stickers de agradecimiento y etiquetas personalizadas",
-      "Tamaños, colores y cantidades personalizados",
-    ],
-    formFields: [
-      { key: "type", label: "What do you need?", labelEs: "¿Qué necesitas?", type: "select", options: ["Logo on vinyl", "Brand stickers / Thank-you stickers", "Textile vinyl (for clothing)", "Other"], required: true },
-      { key: "quantity", label: "Quantity", labelEs: "Cantidad", type: "number", required: true },
-      { key: "size", label: "Approximate size (e.g. 2×2 inches)", labelEs: "Tamaño aproximado (ej. 2×2 pulgadas)", type: "text" },
-      { key: "design", label: "Describe your design or logo — or share a link to your file", labelEs: "Describe tu diseño o logo — o comparte un link a tu archivo", type: "textarea", required: true },
-    ],
-  },
-  {
-    id: "stationery",
-    name: "Creative Stationery",
-    nameEs: "Papelería Creativa",
-    description: "Personalized gift boxes, phrases & decoration, invitations, thank-you cards, labels, stickers and custom stationery for any event or occasion.",
-    descriptionEs: "Cajas de regalo personalizadas, frases y decoración, invitaciones, tarjetas de agradecimiento, etiquetas, stickers y papelería para cualquier evento u ocasión.",
-    image: "/Images/papeleria.jpg.jpeg",
-    details: [
-      "Invitations, cards, labels & stickers",
-      "Premium paper stock",
-      "Any event or occasion",
-      "Custom design & full personalization",
-    ],
-    detailsEs: [
-      "Invitaciones, tarjetas, etiquetas y stickers",
-      "Papel premium de alta calidad",
-      "Para cualquier evento u ocasión",
-      "Diseño personalizado e impresión a tu gusto",
-    ],
-    formFields: [
-      { key: "type", label: "Type of stationery", labelEs: "Tipo de papelería", type: "select", options: ["Invitations", "Thank-you cards", "Labels / Stickers", "Tags / Hangtags", "Other"], required: true },
-      { key: "quantity", label: "Quantity", labelEs: "Cantidad", type: "number", required: true },
-      { key: "event", label: "Event or occasion", labelEs: "Evento u ocasión", type: "text", required: true },
-      { key: "details", label: "Describe what you need — colors, theme, text", labelEs: "Describe lo que necesitas — colores, tema, texto", type: "textarea", required: true },
-    ],
-  },
-  {
-    id: "surprise-gifts",
-    name: "Surprise Gifts",
-    nameEs: "Regalos Sorpresa",
-    description: "Personalized surprise gift sets with balloon décor, plush toys and breakfast trays. Perfect for birthdays, anniversaries and special dates — for him, for her, for anyone.",
-    descriptionEs: "Sets de regalo sorpresa personalizados con decoración de globos, peluches y bandejas de desayuno. Ideal para cumpleaños, aniversarios y fechas especiales — para él, para ella, para quien quieras sorprender.",
-    image: "/Images/regalos-sorpresa.png",
-    details: [
-      "Personalized balloon décor & garlands",
-      "Custom-named plush toys",
-      "Surprise breakfast trays & gift baskets",
-      "Pickup or delivery available",
-    ],
-    detailsEs: [
-      "Decoración de globos personalizada",
-      "Peluches personalizados con nombre",
-      "Bandejas de desayuno sorpresa y canastas de regalo",
-      "Pickup o delivery disponible",
-    ],
-    formFields: [
-      { key: "occasion", label: "Occasion", labelEs: "Ocasión", type: "select", options: ["Birthday / Cumpleaños", "Anniversary / Aniversario", "For Him / Para Él", "Special Date / Fecha Especial", "Other / Otro"], required: true },
-      { key: "type", label: "What would you like included?", labelEs: "¿Qué te gustaría incluir?", type: "select", options: ["Balloon décor / Globos", "Plush toy / Peluche personalizado", "Breakfast tray / Bandeja de desayuno", "A mix of everything / Combinación"], required: true },
-      { key: "personalization", label: "Name(s) or message to personalize", labelEs: "Nombre(s) o mensaje para personalizar", type: "text", required: true },
-      { key: "fulfillment", label: "Pickup or delivery?", labelEs: "¿Pickup o delivery?", type: "select", options: ["Pickup", "Delivery"], required: true },
-      { key: "details", label: "Tell us more — colors, theme, budget", labelEs: "Cuéntanos más — colores, tema, presupuesto", type: "textarea" },
     ],
   },
 ]

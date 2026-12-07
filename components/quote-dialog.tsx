@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Check } from "lucide-react"
 import type { Service } from "@/lib/services"
+import { whatsappLink } from "@/lib/whatsapp"
 
 interface QuoteDialogProps {
   service: Service | null
@@ -161,6 +162,21 @@ export function QuoteDialog({ service, open, onClose, locale = "en" }: QuoteDial
                   ? (es ? "Enviando..." : "Sending...")
                   : (es ? "Enviar solicitud" : "Send request")}
               </Button>
+              <p className="text-center text-sm text-muted-foreground">
+                {es ? "¿Prefieres hablarlo? " : "Rather talk it through? "}
+                <a
+                  href={whatsappLink(
+                    es
+                      ? `¡Hola WeMark! Quiero cotizar: ${service.nameEs}.`
+                      : `Hi WeMark! I'd like a quote for: ${service.name}.`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#1a9e4b] underline-offset-4 hover:underline"
+                >
+                  {es ? "Escríbenos por WhatsApp" : "Message us on WhatsApp"}
+                </a>
+              </p>
             </form>
           </>
         )}

@@ -12,3 +12,6 @@ node_modules/
 .DS_Store
 .vercel
 *.tsbuildinfo
+
+# Original photos (only optimized picks go to public/)
+/fotos-originales/

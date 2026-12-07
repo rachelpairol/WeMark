@@ -1,19 +1,39 @@
 export type CategoryKind = "catalog" | "configurator" | "quote"
+export type CategoryGroup = "gifts" | "business"
 
 export interface CategoryEntry {
   id: string
   kind: CategoryKind
+  group: CategoryGroup
   serviceId?: string
 }
 
+export const categoryGroups: { id: CategoryGroup; title: string; titleEs: string; subtitle: string; subtitleEs: string }[] = [
+  {
+    id: "gifts",
+    title: "Personalized Gifts",
+    titleEs: "Regalos Personalizados",
+    subtitle: "Frames, surprise breakfasts, cards, favors and boxes — handmade with creative stationery.",
+    subtitleEs: "Cuadros, desayunos sorpresa, tarjetas, recuerditos y cajas — hechos a mano con papelería creativa.",
+  },
+  {
+    id: "business",
+    title: "For Your Business",
+    titleEs: "Para Tu Negocio",
+    subtitle: "Business cards, stickers, labels and custom apparel for your brand.",
+    subtitleEs: "Tarjetas de presentación, stickers, etiquetas y ropa personalizada para tu marca.",
+  },
+]
+
 export const categoryOrder: CategoryEntry[] = [
-  { id: "shadow-boxes", kind: "catalog" },
-  { id: "custom-tshirts", kind: "configurator", serviceId: "custom-tshirts" },
-  { id: "surprise-gifts", kind: "configurator", serviceId: "surprise-gifts" },
-  { id: "business-cards", kind: "configurator", serviceId: "business-cards" },
-  { id: "gift-boxes", kind: "quote", serviceId: "gift-boxes" },
-  { id: "logo-printing", kind: "quote", serviceId: "logo-printing" },
-  { id: "stationery", kind: "quote", serviceId: "stationery" },
+  { id: "shadow-boxes", kind: "catalog", group: "gifts" },
+  { id: "surprise-gifts", kind: "configurator", group: "gifts", serviceId: "surprise-gifts" },
+  { id: "cards-invitations", kind: "quote", group: "gifts", serviceId: "cards-invitations" },
+  { id: "event-favors", kind: "quote", group: "gifts", serviceId: "event-favors" },
+  { id: "gift-boxes", kind: "quote", group: "gifts", serviceId: "gift-boxes" },
+  { id: "business-cards", kind: "configurator", group: "business", serviceId: "business-cards" },
+  { id: "logo-printing", kind: "quote", group: "business", serviceId: "logo-printing" },
+  { id: "custom-tshirts", kind: "configurator", group: "business", serviceId: "custom-tshirts" },
 ]
 
 export const shadowBoxCategory = {

@@ -1,17 +1,17 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowRight, Scissors, CreditCard, Shirt, Package, FileText, PartyPopper } from "lucide-react"
+import { ArrowRight, Coffee, Frame, Gift, Mail, Package, Sticker } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useI18n } from "@/lib/i18n"
 
 const servicesList = [
-  { icon: CreditCard,  nameEn: "Business Cards", nameEs: "Tarjetas de Presentación" },
-  { icon: Shirt,       nameEn: "Custom T-Shirts", nameEs: "Camisetas Personalizadas" },
-  { icon: PartyPopper, nameEn: "Surprise Gifts", nameEs: "Regalos Sorpresa" },
-  { icon: Package,     nameEn: "Gift Boxes", nameEs: "Cajas de Regalo" },
-  { icon: Scissors,    nameEn: "Logos, Vinyl & Stickers", nameEs: "Logos, Vinyl y Stickers" },
-  { icon: FileText,    nameEn: "Creative Stationery", nameEs: "Papelería Creativa" },
+  { icon: Frame,   id: "shadow-boxes",      nameEn: "Shadow Box Frames",          nameEs: "Cuadros Shadow Box" },
+  { icon: Coffee,  id: "surprise-gifts",    nameEn: "Surprise Breakfasts",        nameEs: "Desayunos Sorpresa" },
+  { icon: Mail,    id: "cards-invitations", nameEn: "Cards & Invitations",        nameEs: "Tarjetas e Invitaciones" },
+  { icon: Gift,    id: "event-favors",      nameEn: "Event Favors",               nameEs: "Recuerditos para Eventos" },
+  { icon: Package, id: "gift-boxes",        nameEn: "Boxes & Envelopes",          nameEs: "Cajas y Sobres" },
+  { icon: Sticker, id: "business",          nameEn: "For Your Business",          nameEs: "Para Tu Negocio" },
 ]
 
 export function ServicesTeaser() {
@@ -24,15 +24,15 @@ export function ServicesTeaser() {
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
             <span className="inline-block rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-primary">
-              {es ? "Más que Shadow Boxes" : "More Than Shadow Boxes"}
+              {es ? "Papelería Creativa" : "Creative Stationery"}
             </span>
             <h2 className="mt-5 font-serif text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl leading-tight">
-              {es ? "Estudio Creativo Completo" : "Full Creative Studio"}
+              {es ? "Todo lo que se puede hacer con papel" : "Everything that can be made with paper"}
             </h2>
             <p className="mt-4 text-muted-foreground leading-relaxed sm:text-lg">
               {es
-                ? "Con nuestra máquina Cricut creamos mucho más — vinyl textil, papelería, logos, tarjetas, cajas de regalo y sets de regalo sorpresa con globos y peluches. Cuéntanos tu idea y te damos el precio."
-                : "With our Cricut machine we create much more — textile vinyl, stationery, logos, business cards, gift boxes and surprise gift sets with balloons and plush toys. Tell us your idea and we'll quote you."}
+                ? "Cuadros con rosas de papel, desayunos sorpresa, tarjetas, recuerditos para tus eventos, cajas y sobres personalizados. Cuéntanos tu idea y la hacemos realidad."
+                : "Paper-rose frames, surprise breakfasts, cards, favors for your events, personalized boxes and envelopes. Tell us your idea and we'll make it real."}
             </p>
           </div>
           <Button asChild variant="outline" className="gap-2 border-primary/30 font-semibold hover:bg-primary/10 hover:text-primary shrink-0">
@@ -44,10 +44,10 @@ export function ServicesTeaser() {
         </div>
 
         <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          {servicesList.map(({ icon: Icon, nameEn, nameEs }) => (
+          {servicesList.map(({ icon: Icon, id, nameEn, nameEs }) => (
             <Link
-              key={nameEn}
-              href="/shop"
+              key={id}
+              href={`/shop#${id}`}
               className="group flex flex-col items-center gap-3 rounded-2xl border border-border bg-card p-6 text-center transition-all duration-200 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg"
             >
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 transition-colors group-hover:bg-primary/20">
