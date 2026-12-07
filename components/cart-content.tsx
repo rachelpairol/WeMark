@@ -6,6 +6,7 @@ import { Minus, Plus, Trash2, ShoppingBag, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useCart } from "@/components/cart-context"
 import { useI18n } from "@/lib/i18n"
+import { getProductById } from "@/lib/products"
 
 export function CartContent() {
   const { items, removeFromCart, updateQuantity, totalPrice, totalItems } = useCart()
@@ -61,9 +62,14 @@ export function CartContent() {
                 <div className="flex items-start justify-between">
                   <div>
                     <h3 className="font-serif font-semibold text-foreground">
-                      <Link href={`/product/${item.id}`} className="hover:text-primary transition-colors">
-                        {item.name}
-                      </Link>
+                      {getProductById(item.id) ? (
+                        <Link href={`/product/${item.id}`} className="hover:text-primary transition-colors">
+                          {item.name}
+                        </Link>
+                      ) : (
+                        // Configurator items have no product page to link to.
+                        item.name
+                      )}
                     </h3>
                     <p className="text-xs text-muted-foreground mt-0.5">{item.category}</p>
                     {item.customization && (
@@ -82,7 +88,7 @@ export function CartContent() {
                       variant="outline"
                       size="icon"
                       className="h-8 w-8 bg-transparent"
-                      onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                      onClick={() => updateQuantity(item.id, item.quantity - 1, item.customization)}
                     >
                       <Minus className="h-3 w-3" />
                       <span className="sr-only">Decrease quantity</span>
@@ -94,7 +100,7 @@ export function CartContent() {
                       variant="outline"
                       size="icon"
                       className="h-8 w-8 bg-transparent"
-                      onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                      onClick={() => updateQuantity(item.id, item.quantity + 1, item.customization)}
                     >
                       <Plus className="h-3 w-3" />
                       <span className="sr-only">Increase quantity</span>
@@ -104,7 +110,7 @@ export function CartContent() {
                     variant="ghost"
                     size="icon"
                     className="h-8 w-8 text-muted-foreground hover:text-accent"
-                    onClick={() => removeFromCart(item.id)}
+                    onClick={() => removeFromCart(item.id, item.customization)}
                   >
                     <Trash2 className="h-4 w-4" />
                     <span className="sr-only">Remove item</span>

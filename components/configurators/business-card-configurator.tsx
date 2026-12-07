@@ -272,6 +272,14 @@ export function BusinessCardConfigurator() {
         image: "/Images/tarjetas.jpg.jpeg",
         category: "Custom",
         description: customization,
+        config: {
+          kind: "business-cards",
+          orderType,
+          quantity,
+          cardStyle,
+          printingSides,
+          designOption: orderType === "new" ? designOption ?? undefined : undefined,
+        },
       },
       customization
     )

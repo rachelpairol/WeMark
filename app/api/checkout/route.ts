@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import Stripe from "stripe"
+import { MAX_LINE_QUANTITY, priceCartItem } from "@/lib/pricing"
 
 interface CartItem {
   id: string
@@ -7,15 +8,43 @@ interface CartItem {
   price: number
   quantity: number
   customization?: string
+  config?: unknown
+  photos?: string[]
 }
+
+const FREE_SHIPPING_THRESHOLD = 100
+const SHIPPING_PRICE = 12
 
 export async function POST(request: Request) {
   try {
     const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
     const { items, customerInfo, driveFolderUrl } = await request.json()
 
-    if (!items || items.length === 0) {
+    if (!Array.isArray(items) || items.length === 0) {
       return NextResponse.json({ error: "Cart is empty" }, { status: 400 })
+    }
+
+    // Recompute every price on the server; the browser's price is ignored.
+    const pricedItems: CartItem[] = []
+    for (const item of items as CartItem[]) {
+      const unitPrice = priceCartItem(item)
+      const quantity = Number(item?.quantity)
+      if (unitPrice == null || unitPrice <= 0) {
+        return NextResponse.json(
+          {
+            error:
+              "Uno de los productos de tu carrito ya no es válido. Quítalo y vuelve a agregarlo. / One of the items in your cart is no longer valid. Please remove it and add it again.",
+          },
+          { status: 400 }
+        )
+      }
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > MAX_LINE_QUANTITY) {
+        return NextResponse.json({ error: "Invalid quantity" }, { status: 400 })
+      }
+      if (unitPrice !== item.price) {
+        console.warn(`Checkout price mismatch for ${item.id}: client ${item.price}, server ${unitPrice}`)
+      }
+      pricedItems.push({ ...item, name: String(item.name ?? "").slice(0, 200), price: unitPrice, quantity })
     }
 
     const baseUrl =
@@ -24,8 +53,8 @@ export async function POST(request: Request) {
 
     const photoMetadata: Record<string, string> = {}
     let photoIndex = 1
-    for (const item of items) {
-      if (item.photos?.length) {
+    for (const item of pricedItems) {
+      if (Array.isArray(item.photos) && item.photos.length) {
         for (const url of item.photos) {
           photoMetadata[`photo_${String(photoIndex).padStart(2, "0")}`] = url
           photoIndex++
@@ -34,29 +63,26 @@ export async function POST(request: Request) {
       }
     }
 
-    const lineItems = items.map((item: CartItem) => ({
+    const lineItems = pricedItems.map((item) => ({
       price_data: {
         currency: "usd",
         product_data: {
           name: item.name,
-          ...(item.customization && { description: `Custom message: ${item.customization}` }),
+          ...(item.customization && { description: String(item.customization).slice(0, 1000) }),
         },
         unit_amount: Math.round(item.price * 100),
       },
       quantity: item.quantity,
     }))
 
-    const subtotal = items.reduce(
-      (sum: number, item: CartItem) => sum + item.price * item.quantity,
-      0
-    )
+    const subtotal = pricedItems.reduce((sum, item) => sum + item.price * item.quantity, 0)
 
-    if (subtotal < 100) {
+    if (subtotal < FREE_SHIPPING_THRESHOLD) {
       lineItems.push({
         price_data: {
           currency: "usd",
           product_data: { name: "Standard Shipping" },
-          unit_amount: 1200,
+          unit_amount: SHIPPING_PRICE * 100,
         },
         quantity: 1,
       })

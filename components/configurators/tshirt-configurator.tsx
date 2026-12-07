@@ -10,6 +10,7 @@ import { useCart } from "@/components/cart-context"
 import { useI18n } from "@/lib/i18n"
 import { services } from "@/lib/services"
 import { QuoteDialog } from "@/components/quote-dialog"
+import { TSHIRT_PRICE } from "@/lib/pricing"
 
 const COLORS = [
   { id: "white", labelEn: "White", labelEs: "Blanco", hex: "#F5F5F0" },
@@ -22,7 +23,7 @@ const COLORS = [
 
 const SIZES = ["XS", "S", "M", "L", "XL", "XXL"]
 
-const BASE_PRICE = 30
+const BASE_PRICE = TSHIRT_PRICE
 
 export function TshirtConfigurator() {
   const { addToCart } = useCart()
@@ -63,6 +64,7 @@ export function TshirtConfigurator() {
         image: "/Images/camisetas.jpg",
         category: "Custom",
         description: customization,
+        config: { kind: "tshirt" },
       },
       customization
     )

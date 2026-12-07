@@ -106,7 +106,6 @@ export default function AdminDashboard() {
               : { href: tool.href, target: "_blank", rel: "noopener noreferrer" }
 
             return (
-              // @ts-expect-error dynamic component
               <CardWrapper
                 key={tool.title}
                 {...props}

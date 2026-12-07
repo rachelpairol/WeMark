@@ -8,6 +8,12 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { useCart } from "@/components/cart-context"
 import { useI18n } from "@/lib/i18n"
+import {
+  SURPRISE_GIFT_BASE_PRICE,
+  SURPRISE_GIFT_BREAKFAST_ADDON,
+  SURPRISE_GIFT_PLUSH_ADDON,
+  getSurpriseGiftPrice,
+} from "@/lib/pricing"
 
 const OCCASIONS = [
   { id: "birthday", labelEn: "Birthday", labelEs: "Cumpleaños" },
@@ -17,9 +23,9 @@ const OCCASIONS = [
   { id: "other", labelEn: "Other", labelEs: "Otro" },
 ]
 
-const BASE_PRICE = 60
-const PLUSH_ADDON = 10
-const BREAKFAST_ADDON = 20
+const BASE_PRICE = SURPRISE_GIFT_BASE_PRICE
+const PLUSH_ADDON = SURPRISE_GIFT_PLUSH_ADDON
+const BREAKFAST_ADDON = SURPRISE_GIFT_BREAKFAST_ADDON
 
 export function SurpriseGiftConfigurator() {
   const { addToCart } = useCart()
@@ -35,7 +41,7 @@ export function SurpriseGiftConfigurator() {
   const [adding, setAdding] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const total = BASE_PRICE + (plush ? PLUSH_ADDON : 0) + (breakfast ? BREAKFAST_ADDON : 0)
+  const total = getSurpriseGiftPrice(plush, breakfast)
 
   const handleAddToCart = () => {
     if (!personalization.trim()) {
@@ -62,6 +68,7 @@ export function SurpriseGiftConfigurator() {
         image: "/Images/regalos-sorpresa.png",
         category: "Custom",
         description: customization,
+        config: { kind: "surprise-gift", plush, breakfast },
       },
       customization
     )

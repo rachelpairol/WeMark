@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
 export type Locale = "en" | "es";
 
@@ -525,7 +525,26 @@ interface I18nContextType {
 const I18nContext = createContext<I18nContextType | undefined>(undefined);
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocale] = useState<Locale>("en");
+  const [locale, setLocaleState] = useState<Locale>("en");
+
+  // Remember the chosen language across reloads and the Stripe redirect.
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("wemark-locale");
+      if (saved === "en" || saved === "es") setLocaleState(saved);
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
+  const setLocale = (next: Locale) => {
+    setLocaleState(next);
+    try {
+      localStorage.setItem("wemark-locale", next);
+    } catch {}
+  };
 
   const t = (key: TranslationKey): string => {
     return translations[locale][key] || translations.en[key] || key;

@@ -1,6 +1,22 @@
 import { NextResponse } from "next/server"
 import Stripe from "stripe"
 import nodemailer from "nodemailer"
+import { escapeHtml } from "@/lib/escape-html"
+
+// Customization details (shape, color, phrase, sizes…) travel as the Stripe
+// product description, so they need the expanded product to be readable here.
+function itemDetails(item: Stripe.LineItem): string {
+  const product = item.price?.product
+  if (!product || typeof product === "string" || !("description" in product)) return ""
+  return product.description ?? ""
+}
+
+function itemDetailsHtml(item: Stripe.LineItem): string {
+  const details = itemDetails(item)
+  return details
+    ? `<div style="font-size:12px;color:#888;margin-top:4px;line-height:1.5">${escapeHtml(details)}</div>`
+    : ""
+}
 
 function createTransporter() {
   return nodemailer.createTransport({
@@ -39,15 +55,28 @@ export async function POST(request: Request) {
 
     try {
       const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
-      const lineItems = await stripe.checkout.sessions.listLineItems(session.id)
-      const meta = session.metadata || {}
+      const lineItems = await stripe.checkout.sessions.listLineItems(session.id, {
+        limit: 100,
+        expand: ["data.price.product"],
+      })
+      // raw = as typed by the customer (plain-text parts); meta = escaped for HTML.
+      const raw = session.metadata || {}
+      const meta: Record<string, string> = Object.fromEntries(
+        Object.entries(raw).map(([key, value]) => [key, escapeHtml(value)])
+      )
+      const itemsText = lineItems.data
+        .map((item) => {
+          const details = itemDetails(item)
+          return `- ${item.description} x${item.quantity}${details ? `\n  ${details}` : ""}`
+        })
+        .join("\n")
       const totalPaid = (session.amount_total ?? 0) / 100
 
       const itemsRowsHtml = lineItems.data
         .map(
           (item) =>
             `<tr>
-              <td style="padding:8px 0;border-bottom:1px solid #f0e8e8;color:#555">${item.description}</td>
+              <td style="padding:8px 0;border-bottom:1px solid #f0e8e8;color:#555">${escapeHtml(item.description)}${itemDetailsHtml(item)}</td>
               <td style="padding:8px 0;border-bottom:1px solid #f0e8e8;text-align:center;color:#888">x${item.quantity}</td>
               <td style="padding:8px 0;border-bottom:1px solid #f0e8e8;text-align:right;font-weight:bold">${((item.amount_total ?? 0) / 100).toFixed(2)} USD</td>
             </tr>`
@@ -66,7 +95,7 @@ export async function POST(request: Request) {
             <h2 style="color:#D49B9B;margin-top:0">Datos del Cliente</h2>
             <table style="width:100%;border-collapse:collapse">
               <tr><td style="padding:4px 0;color:#888;width:140px">Nombre</td><td>${meta.firstName} ${meta.lastName}</td></tr>
-              <tr><td style="padding:4px 0;color:#888">Email</td><td>${session.customer_email ?? "—"}</td></tr>
+              <tr><td style="padding:4px 0;color:#888">Email</td><td>${escapeHtml(session.customer_email ?? "—")}</td></tr>
               <tr><td style="padding:4px 0;color:#888">Teléfono</td><td>${meta.phone || "—"}</td></tr>
             </table>
             <h2 style="color:#D49B9B;margin-top:24px">Dirección de Envío</h2>
@@ -104,9 +133,9 @@ export async function POST(request: Request) {
       await transporter.sendMail({
         from: '"WeMark Orders" <we.mark026@gmail.com>',
         to: "we.mark026@gmail.com",
-        subject: `🛍️ Nueva orden — $${totalPaid.toFixed(2)} USD — ${meta.firstName} ${meta.lastName}`,
+        subject: `🛍️ Nueva orden — $${totalPaid.toFixed(2)} USD — ${raw.firstName} ${raw.lastName}`,
         html: ownerHtml,
-        text: `Nueva orden WeMark\n\nCliente: ${meta.firstName} ${meta.lastName}\nEmail: ${session.customer_email}\nTeléfono: ${meta.phone || "—"}\n\nEnvío:\n${meta.address}, ${meta.city}, ${meta.state} ${meta.zip}, ${meta.country}\n\nTotal: $${totalPaid.toFixed(2)} USD`,
+        text: `Nueva orden WeMark\n\nCliente: ${raw.firstName} ${raw.lastName}\nEmail: ${session.customer_email}\nTeléfono: ${raw.phone || "—"}\n\nProductos:\n${itemsText}\n\nEnvío:\n${raw.address}${raw.address2 ? `, ${raw.address2}` : ""}, ${raw.city}, ${raw.state} ${raw.zip}, ${raw.country}\n\nTotal: $${totalPaid.toFixed(2)} USD${raw.drive_folder ? `\n\nFotos: ${raw.drive_folder}` : ""}`,
       })
 
       // ── Confirmation email to customer ────────────────────────────────────
@@ -120,7 +149,7 @@ export async function POST(request: Request) {
             <div style="padding:40px 32px">
               <h2 style="color:#D49B9B;margin-top:0;font-size:22px">¡Gracias por tu pedido, ${meta.firstName}! 🌸</h2>
               <p style="line-height:1.7;color:#555">
-                Hemos recibido tu orden y ya estamos comenzando a preparar tu shadow box personalizado con todo el cariño del mundo.
+                Hemos recibido tu orden y ya estamos comenzando a preparar tu pedido personalizado con todo el cariño del mundo.
                 Nos comunicaremos contigo en las próximas 24 horas para confirmar los detalles de personalización.
               </p>
               <div style="background:#fdf8f8;border-radius:8px;padding:24px;margin:24px 0">
@@ -128,7 +157,7 @@ export async function POST(request: Request) {
                 <table style="width:100%;border-collapse:collapse">
                   ${lineItems.data.map((item) => `
                     <tr>
-                      <td style="padding:8px 0;border-bottom:1px solid #f0e8e8;color:#555">${item.description}</td>
+                      <td style="padding:8px 0;border-bottom:1px solid #f0e8e8;color:#555">${escapeHtml(item.description)}${itemDetailsHtml(item)}</td>
                       <td style="padding:8px 0;border-bottom:1px solid #f0e8e8;text-align:center;color:#888">x${item.quantity}</td>
                       <td style="padding:8px 0;border-bottom:1px solid #f0e8e8;text-align:right;font-weight:bold;color:#333">$${((item.amount_total ?? 0) / 100).toFixed(2)}</td>
                     </tr>
@@ -158,7 +187,7 @@ export async function POST(request: Request) {
               </div>
             </div>
             <div style="background:#f9f3f3;padding:16px;text-align:center">
-              <p style="color:#aaa;font-size:12px;margin:0">© 2025 WeMark · Handcrafted with love 🌸</p>
+              <p style="color:#aaa;font-size:12px;margin:0">© ${new Date().getFullYear()} WeMark · Handcrafted with love 🌸</p>
             </div>
           </div>`
 
@@ -167,7 +196,7 @@ export async function POST(request: Request) {
           to: session.customer_email,
           subject: `¡Tu pedido de WeMark está confirmado! — #${session.id.slice(-8).toUpperCase()}`,
           html: customerHtml,
-          text: `¡Gracias por tu pedido, ${meta.firstName}!\n\nHemos recibido tu orden y ya estamos preparando tu shadow box personalizado.\n\nNos comunicaremos contigo en las próximas 24 horas.\n\nTotal pagado: $${totalPaid.toFixed(2)} USD\n\n¿Preguntas? Escríbenos a we.mark026@gmail.com o llámanos al +1 (754) 332-8861.\n\nCon cariño,\nEl equipo de WeMark`,
+          text: `¡Gracias por tu pedido, ${raw.firstName}!\n\nHemos recibido tu orden y ya estamos preparando tu pedido personalizado.\n\nNos comunicaremos contigo en las próximas 24 horas.\n\nTu pedido:\n${itemsText}\n\nTotal pagado: $${totalPaid.toFixed(2)} USD\n\n¿Preguntas? Escríbenos a we.mark026@gmail.com o llámanos al +1 (754) 332-8861.\n\nCon cariño,\nEl equipo de WeMark`,
         })
       }
     } catch (err) {

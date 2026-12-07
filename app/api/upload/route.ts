@@ -20,7 +20,11 @@ export async function POST(request: Request) {
     }
 
     const date = new Date().toISOString().split("T")[0]
-    const folder = `wemark-orders/${customerName} - ${date}`
+    const folder = `wemark-orders/${customerName || "cliente"} - ${date}`
+
+    // The checkout sends one file per request; startIndex keeps numbering
+    // unique across those requests so files never overwrite each other.
+    const startIndex = Math.max(1, parseInt(String(formData.get("startIndex") ?? "1"), 10) || 1)
 
     const uploadedUrls: string[] = []
 
@@ -30,9 +34,18 @@ export async function POST(request: Request) {
       const base64 = buffer.toString("base64")
       const dataUrl = `data:${file.type || "image/jpeg"};base64,${base64}`
 
+      // Keep the original name (e.g. "tarjeta-frente-…") so the files are
+      // identifiable in Cloudinary, not just numbered.
+      const baseName = file.name
+        .replace(/\.[^.]+$/, "")
+        .replace(/[^a-zA-Z0-9_-]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 60)
+      const number = String(startIndex + i).padStart(2, "0")
+
       const result = await cloudinary.uploader.upload(dataUrl, {
         folder,
-        public_id: `foto_${String(i + 1).padStart(2, "0")}`,
+        public_id: baseName ? `${number}_${baseName}` : `foto_${number}`,
         overwrite: true,
       })
 
