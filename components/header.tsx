@@ -2,13 +2,36 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { Instagram, Mail, Menu, Phone } from "lucide-react";
 import { ShoppingBag } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { useCart } from "@/components/cart-context";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+
+// `desktop: false` = only in the mobile menu (keeps the desktop bar compact).
+const NAV_LINKS = [
+  { href: "/", key: "nav.home", desktop: true },
+  { href: "/shop", key: "nav.shop", desktop: true },
+  { href: "/#how", key: "nav.how", desktop: true },
+  { href: "/#reviews", key: "nav.reviews", desktop: true },
+  { href: "/about", key: "nav.about", desktop: false },
+  { href: "/contact", key: "nav.contact", desktop: true },
+] as const;
+
+const DESKTOP_LINK_CLASS =
+  "font-semibold text-foreground hover:text-primary transition-colors duration-200 relative after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-full";
 
 export function Header() {
   const { t, locale, setLocale } = useI18n();
   const { totalItems } = useCart();
+  const es = locale === "es";
 
   return (
     <header className="sticky top-0 z-50 border-b border-neutral-200/70 bg-white/70 backdrop-blur">
@@ -29,29 +52,15 @@ export function Header() {
 
         {/* Navigation */}
         <nav className="hidden items-center gap-10 text-sm md:flex">
-          <Link href="/#home" className="font-semibold text-foreground hover:text-primary transition-colors duration-200 relative after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-full">
-            {t("nav.home")}
-          </Link>
-
-          <Link href="/shop" className="font-semibold text-foreground hover:text-primary transition-colors duration-200 relative after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-full">
-            {t("nav.shop")}
-          </Link>
-
-          <Link href="/#how" className="font-semibold text-foreground hover:text-primary transition-colors duration-200 relative after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-full">
-            {t("nav.how")}
-          </Link>
-
-          <Link href="/#reviews" className="font-semibold text-foreground hover:text-primary transition-colors duration-200 relative after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-full">
-            {t("nav.reviews")}
-          </Link>
-
-          <Link href="/#contact" className="font-semibold text-foreground hover:text-primary transition-colors duration-200 relative after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-full">
-            {t("nav.contact")}
-          </Link>
+          {NAV_LINKS.filter((link) => link.desktop).map((link) => (
+            <Link key={link.href} href={link.href} className={DESKTOP_LINK_CLASS}>
+              {t(link.key)}
+            </Link>
+          ))}
         </nav>
 
         {/* Right Side */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           {/* Language Switch */}
           <div className="inline-flex h-10 items-center overflow-hidden rounded-xl border border-border bg-background shadow-sm">
             <button
@@ -97,6 +106,68 @@ export function Header() {
           >
             {locale === "es" ? "Personaliza el tuyo" : "Customize Yours"}
           </Link>
+
+          {/* Mobile menu (the desktop nav is hidden below md) */}
+          <Sheet>
+            <SheetTrigger asChild>
+              <button
+                type="button"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-background shadow-sm transition hover:bg-muted md:hidden"
+                aria-label={es ? "Abrir menú" : "Open menu"}
+              >
+                <Menu className="h-5 w-5 text-foreground" />
+              </button>
+            </SheetTrigger>
+            <SheetContent side="right" className="flex w-[85%] max-w-xs flex-col gap-0 p-0">
+              <div className="border-b border-border px-6 py-5">
+                <SheetTitle className="font-serif text-2xl">WeMark</SheetTitle>
+                <SheetDescription className="text-xs">
+                  {es ? "Regalos personalizados hechos a mano" : "Handcrafted personalized gifts"}
+                </SheetDescription>
+              </div>
+
+              <nav className="flex flex-col px-3 py-4">
+                {NAV_LINKS.map((link) => (
+                  <SheetClose asChild key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="rounded-lg px-3 py-3 text-base font-semibold text-foreground transition-colors hover:bg-secondary hover:text-primary"
+                    >
+                      {t(link.key)}
+                    </Link>
+                  </SheetClose>
+                ))}
+              </nav>
+
+              <div className="px-6">
+                <SheetClose asChild>
+                  <Link
+                    href="/customize/shadow-boxes"
+                    className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-md"
+                  >
+                    {es ? "Personaliza el tuyo" : "Customize Yours"}
+                  </Link>
+                </SheetClose>
+              </div>
+
+              <div className="mt-auto space-y-3 border-t border-border px-6 py-5 text-sm text-muted-foreground">
+                <a href="mailto:we.mark026@gmail.com" className="flex items-center gap-2 hover:text-primary">
+                  <Mail className="h-4 w-4 text-primary" /> we.mark026@gmail.com
+                </a>
+                <a href="tel:+17543328861" className="flex items-center gap-2 hover:text-primary">
+                  <Phone className="h-4 w-4 text-primary" /> +1 (754) 332-8861
+                </a>
+                <a
+                  href="https://www.instagram.com/we_mark26"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 hover:text-primary"
+                >
+                  <Instagram className="h-4 w-4 text-primary" /> @we_mark26
+                </a>
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
     </header>

@@ -88,4 +88,8 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Anchor links (/#how, /#reviews) land below the sticky header. */
+  html {
+    scroll-padding-top: 5rem;
+  }
 }
