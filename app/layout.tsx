@@ -6,6 +6,7 @@ import "./globals.css"
 import { CartProvider } from "@/components/cart-context"
 import { I18nProvider } from "@/lib/i18n"
 import { PhotosProvider } from "@/lib/photos-context"
+import { WhatsAppButton } from "@/components/whatsapp-button"
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -20,9 +21,9 @@ const nunito = Nunito({
 })
 
 export const metadata: Metadata = {
-  title: "WeMark | Handcrafted Personalized Gifts",
+  title: "WeMark | Personalized Gifts & Creative Stationery",
   description:
-    "Beautiful handcrafted shadow boxes with paper roses for Mother's Day, Valentine's Day, and special celebrations. Made just for you.",
+    "Handmade personalized gifts: shadow box frames with paper roses, surprise breakfasts, cards and invitations, event favors, custom boxes and envelopes.",
 }
 
 export default function RootLayout({
@@ -35,7 +36,10 @@ export default function RootLayout({
       <body className={`${cormorant.variable} ${nunito.variable} font-sans antialiased`}>
         <I18nProvider>
           <CartProvider>
-            <PhotosProvider>{children}</PhotosProvider>
+            <PhotosProvider>
+              {children}
+              <WhatsAppButton />
+            </PhotosProvider>
           </CartProvider>
         </I18nProvider>
       </body>

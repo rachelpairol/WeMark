@@ -8,6 +8,7 @@ import { useCart } from "@/components/cart-context"
 import { products } from "@/lib/products"
 import { services } from "@/lib/services"
 import { useI18n } from "@/lib/i18n"
+import { ServiceImage } from "@/components/service-image"
 import type { Product } from "@/components/cart-context"
 
 type FeaturedItem =
@@ -19,11 +20,11 @@ export function FeaturedProducts() {
   const { t, locale } = useI18n()
   const es = locale === "es"
 
-  // Hand-picked mix: 1 shadow box, 1 stationery, 1 gift box
+  // Hand-picked mix: 1 shadow box, surprise breakfasts, cards & invitations
   const featured: FeaturedItem[] = [
-    { kind: "product",  data: products[0] },                                        // MOM Shadow Box
-    { kind: "service",  data: services.find(s => s.id === "stationery")! },         // Papelería
-    { kind: "service",  data: services.find(s => s.id === "gift-boxes")! },         // Cajas de regalo
+    { kind: "product",  data: products[0] },                                          // MOM Shadow Box
+    { kind: "service",  data: services.find(s => s.id === "surprise-gifts")! },       // Desayunos sorpresa
+    { kind: "service",  data: services.find(s => s.id === "cards-invitations")! },    // Tarjetas
   ]
 
   return (
@@ -41,21 +42,15 @@ export function FeaturedProducts() {
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
               {es
-                ? "Shadow boxes, papelería, cajas de regalo y más — todo hecho a mano con amor para hacer cada momento especial."
-                : "Shadow boxes, stationery, gift boxes and more — all handcrafted with love to make every moment special."}
+                ? "Cuadros, desayunos sorpresa, tarjetas y más — todo hecho a mano con amor para hacer cada momento especial."
+                : "Frames, surprise breakfasts, cards and more — all handcrafted with love to make every moment special."}
             </p>
           </div>
 
           <div className="flex gap-3 shrink-0">
             <Button asChild variant="outline" className="gap-2 border-primary/30 bg-transparent font-semibold hover:bg-primary/10 hover:text-primary">
               <Link href="/shop">
-                {es ? "Ver tienda" : "Shop all"}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" className="gap-2 border-primary/30 bg-transparent font-semibold hover:bg-primary/10 hover:text-primary">
-              <Link href="/shop">
-                {es ? "Ver servicios" : "Our services"}
+                {es ? "Ver toda la tienda" : "Shop all"}
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
@@ -106,25 +101,15 @@ export function FeaturedProducts() {
             const s = item.data
             return (
               <div key={s.id} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-[4px] hover:shadow-xl">
-                <Link href="/shop" className="relative aspect-[4/4.2] overflow-hidden bg-muted">
-                  <Image
-                    src={s.image}
-                    alt={es ? s.nameEs : s.name}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement
-                      target.src = "/Images/mom-shadow-box-roses.jpeg"
-                    }}
-                  />
+                <Link href={`/shop#${s.id}`} className="relative aspect-[4/4.2] overflow-hidden bg-muted">
+                  <ServiceImage src={s.image} alt={es ? s.nameEs : s.name} es={es} />
                   <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/5" />
                 </Link>
                 <div className="flex flex-1 flex-col p-5">
                   <span className="inline-flex w-fit rounded-full bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">
                     {es ? "Servicio" : "Service"}
                   </span>
-                  <Link href="/shop">
+                  <Link href={`/shop#${s.id}`}>
                     <h3 className="mt-3 font-serif text-xl font-semibold leading-snug text-foreground transition-colors hover:text-primary">
                       {es ? s.nameEs : s.name}
                     </h3>
@@ -137,7 +122,7 @@ export function FeaturedProducts() {
                       {es ? "Precio según pedido" : "Price on request"}
                     </span>
                     <Button asChild size="sm" className="gap-2 font-semibold transition-all duration-200 hover:-translate-y-[2px] hover:shadow-lg">
-                      <Link href="/shop">
+                      <Link href={`/shop#${s.id}`}>
                         <MessageCircle className="h-4 w-4" />
                         {es ? "Cotizar" : "Get quote"}
                       </Link>

@@ -63,18 +63,25 @@ export function Footer() {
                 </Link>
               </li>
               {categoryOrder
-                .filter((entry) => entry.kind === "quote")
+                .filter((entry) => entry.group === "gifts" && entry.kind !== "catalog")
                 .map((entry) => {
                   const service = services.find((s) => s.id === entry.serviceId)
                   if (!service) return null
                   return (
                     <li key={entry.id}>
-                      <Link href="/shop" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                      <Link
+                        href={entry.kind === "configurator" ? `/customize/${entry.id}` : `/shop#${entry.id}`}
+                        className="text-sm text-muted-foreground hover:text-primary transition-colors">
                         {es ? service.nameEs : service.name}
                       </Link>
                     </li>
                   )
                 })}
+              <li>
+                <Link href="/shop#business" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  {es ? "Para tu negocio" : "For your business"}
+                </Link>
+              </li>
             </ul>
           </div>
 

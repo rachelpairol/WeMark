@@ -31,14 +31,14 @@ const CONFIGURATORS = {
     Component: TshirtConfigurator,
   },
   "surprise-gifts": {
-    badge: "Surprise Gifts",
-    badgeEs: "Regalos Sorpresa",
+    badge: "Surprise Breakfasts & Gifts",
+    badgeEs: "Desayunos y Regalos Sorpresa",
     title: "Customize Yours",
     titleEs: "Personaliza el Tuyo",
     description: "Choose the occasion, add a plush toy or breakfast tray, and personalize your message.",
     descriptionEs: "Elige la ocasión, agrega un peluche o bandeja de desayuno, y personaliza tu mensaje.",
-    metaTitle: "Customize Your Surprise Gift | WeMark",
-    metaDescription: "Build your personalized surprise gift — balloons, plush toys and breakfast trays.",
+    metaTitle: "Surprise Breakfasts & Gifts | WeMark",
+    metaDescription: "Build your personalized surprise breakfast or gift — breakfast trays, balloons and plush toys.",
     Component: SurpriseGiftConfigurator,
   },
   "business-cards": {

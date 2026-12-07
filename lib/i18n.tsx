@@ -19,17 +19,17 @@ export const translations = {
     "hero.title.1": "Gifts That Tell ",
     "hero.title.2": "Your Story",
     "hero.description":
-      "From handcrafted shadow boxes with paper roses to custom t-shirts, surprise gift sets and creative stationery — every WeMark creation is made with love and personalized just for you.",
+      "Shadow box frames with paper roses, surprise breakfasts, cards, event favors, boxes and envelopes — personalized gifts and creative stationery, handmade with love just for you.",
     "hero.cta.shop": "Customize Yours",
     "hero.cta.about": "Our Story",
 
     // Features
     "features.title": "Why Choose WeMark",
     "features.subtitle":
-      "We pour love into every creation, ensuring each shadow box is a one-of-a-kind treasure.",
+      "We pour love into every creation, so each gift is a one-of-a-kind treasure.",
     "features.handcrafted.title": "Handcrafted",
     "features.handcrafted.desc":
-      "Every piece is carefully crafted by hand with attention to every petal and detail.",
+      "Every piece is carefully cut, folded and assembled by hand, paying attention to every detail.",
     "features.personalized.title": "Personalized",
     "features.personalized.desc":
       "Custom names, messages, photos, and colors to make your gift truly unique.",
@@ -272,17 +272,17 @@ export const translations = {
     "hero.title.1": "Regalos Que Cuentan ",
     "hero.title.2": "Tu Historia",
     "hero.description":
-      "Desde shadow boxes hechos a mano con rosas de papel hasta camisetas personalizadas, regalos sorpresa y papeler\u00eda creativa \u2014 cada creaci\u00f3n de WeMark est\u00e1 hecha con amor y personalizada para ti.",
+      "Cuadros con rosas de papel, desayunos sorpresa, tarjetas, recuerditos para eventos, cajas y sobres \u2014 regalos personalizados y papeler\u00eda creativa, hechos a mano con amor para ti.",
     "hero.cta.shop": "Personaliza el Tuyo",
     "hero.cta.about": "Nuestra Historia",
 
     // Features
     "features.title": "Por Qu\u00e9 Elegir WeMark",
     "features.subtitle":
-      "Ponemos amor en cada creaci\u00f3n, asegurando que cada shadow box sea un tesoro \u00fanico.",
+      "Ponemos amor en cada creaci\u00f3n, para que cada regalo sea un tesoro \u00fanico.",
     "features.handcrafted.title": "Hecho a Mano",
     "features.handcrafted.desc":
-      "Cada pieza est\u00e1 cuidadosamente elaborada a mano con atenci\u00f3n a cada p\u00e9talo y detalle.",
+      "Cada pieza se corta, se dobla y se arma a mano, cuidando cada detalle.",
     "features.personalized.title": "Personalizado",
     "features.personalized.desc":
       "Nombres, mensajes, fotos y colores personalizados para hacer tu regalo \u00fanico.",
