@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import Image from "next/image"
 import { Lock, Eye, EyeOff } from "lucide-react"
@@ -14,6 +14,20 @@ export default function AdminLoginPage() {
   const [show, setShow] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [recovery, setRecovery] = useState<"idle" | "sending" | "sent">("idle")
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("link") === "expired") {
+      setError("El link de recuperación venció o ya no es válido. Pide uno nuevo.")
+    }
+  }, [])
+
+  const handleForgot = async () => {
+    setRecovery("sending")
+    setError(null)
+    await fetch("/api/admin/forgot", { method: "POST" }).catch(() => null)
+    setRecovery("sent")
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -90,6 +104,23 @@ export default function AdminLoginPage() {
               {loading ? "Signing in..." : "Sign In"}
             </Button>
           </form>
+
+          <div className="mt-5 border-t border-border pt-4 text-center text-sm">
+            {recovery === "sent" ? (
+              <p className="rounded-lg bg-green-50 px-3 py-2 text-green-800">
+                Listo. Revisa tu Gmail (we.mark026@…) y entra con el link. Vence en 15 minutos; si no lo ves, mira en Spam.
+              </p>
+            ) : (
+              <button
+                type="button"
+                onClick={handleForgot}
+                disabled={recovery === "sending"}
+                className="text-muted-foreground underline-offset-4 hover:text-primary hover:underline"
+              >
+                {recovery === "sending" ? "Enviando…" : "¿Olvidaste tu contraseña?"}
+              </button>
+            )}
+          </div>
         </div>
 
         <p className="text-center text-xs text-muted-foreground mt-6">

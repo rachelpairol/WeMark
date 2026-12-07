@@ -1,24 +1,24 @@
 import { NextResponse } from "next/server"
+import { verifyAdminPassword } from "@/lib/admin-settings"
+import { setAdminCookie } from "@/lib/admin-auth"
 
 export async function POST(request: Request) {
-  const { password } = await request.json()
+  const { password } = await request.json().catch(() => ({ password: "" }))
 
-  if (password !== process.env.ADMIN_PASSWORD) {
-    return NextResponse.json({ error: "Incorrect password" }, { status: 401 })
-  }
-
-  const token = process.env.ADMIN_TOKEN
-  if (!token) {
+  if (!process.env.ADMIN_TOKEN) {
     return NextResponse.json({ error: "Server misconfigured" }, { status: 500 })
   }
 
-  const response = NextResponse.json({ success: true })
-  response.cookies.set("admin_token", token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    maxAge: 60 * 60 * 24 * 7, // 7 days
-    path: "/",
-  })
-  return response
+  let ok = false
+  try {
+    ok = await verifyAdminPassword(typeof password === "string" ? password : "")
+  } catch (err) {
+    console.error("Admin login error:", err)
+    return NextResponse.json({ error: "Could not verify password" }, { status: 500 })
+  }
+  if (!ok) {
+    return NextResponse.json({ error: "Incorrect password" }, { status: 401 })
+  }
+
+  return setAdminCookie(NextResponse.json({ success: true }))
 }

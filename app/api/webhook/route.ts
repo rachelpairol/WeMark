@@ -2,6 +2,14 @@ import { NextResponse } from "next/server"
 import Stripe from "stripe"
 import nodemailer from "nodemailer"
 import { escapeHtml } from "@/lib/escape-html"
+import { QUOTE_TYPE } from "@/lib/quotes"
+import {
+  formatDeliveryDate,
+  money,
+  partLabel,
+  type QuoteLang,
+  type QuotePart,
+} from "@/lib/quote-message"
 
 // Customization details (shape, color, phrase, sizes…) travel as the Stripe
 // product description, so they need the expanded product to be readable here.
@@ -25,6 +33,115 @@ function createTransporter() {
       user: "we.mark026@gmail.com",
       pass: process.env.GMAIL_APP_PASSWORD,
     },
+  })
+}
+
+async function handleQuotePayment(session: Stripe.Checkout.Session) {
+  const m = session.metadata ?? {}
+  const lang: QuoteLang = m.lang === "en" ? "en" : "es"
+  const part = (m.part as QuotePart) || "full"
+  const paid = session.amount_total ?? 0
+  const total = Number(m.total) || paid
+  const remaining = part === "deposit" ? Math.max(total - (Number(m.amount) || paid), 0) : 0
+  const label = partLabel(part, lang, part === "deposit" ? Number(m.deposit_percent) : undefined)
+  const email = session.customer_details?.email ?? session.customer_email ?? ""
+  const name = m.customer_name || session.customer_details?.name || ""
+  const delivery = formatDeliveryDate(m.delivery_date ?? "", lang)
+
+  // Record the payment on the link so the admin list shows it even before Stripe's counter updates.
+  if (typeof session.payment_link === "string") {
+    const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
+    await stripe.paymentLinks
+      .update(session.payment_link, { metadata: { paid_at: String(Date.now()), paid_session: session.id } })
+      .catch((err) => console.error("Could not tag payment link:", err))
+  }
+
+  const transporter = createTransporter()
+  const e = escapeHtml
+  const row = (k: string, v: string) =>
+    `<tr><td style="padding:4px 0;color:#888;width:150px">${k}</td><td>${v}</td></tr>`
+
+  const ownerEmoji = part === "balance" || part === "full" ? "✅" : "💰"
+  const ownerTitle =
+    part === "deposit" ? "Anticipo recibido" : part === "balance" ? "Saldo recibido" : "Pago completo recibido"
+
+  await transporter.sendMail({
+    from: '"WeMark Orders" <we.mark026@gmail.com>',
+    to: "we.mark026@gmail.com",
+    subject: `${ownerEmoji} ${ownerTitle} — ${m.quote_id} — ${money(paid)} de ${money(total)} — ${name}`,
+    html: `
+      <div style="font-family:sans-serif;max-width:600px;margin:0 auto;color:#333">
+        <div style="background:#D49B9B;padding:24px;border-radius:8px 8px 0 0;text-align:center">
+          <h1 style="color:white;margin:0;font-size:22px">${ownerEmoji} ${ownerTitle}</h1>
+        </div>
+        <div style="background:#fff;padding:32px;border:1px solid #f0e8e8;border-top:none;border-radius:0 0 8px 8px">
+          <table style="width:100%;border-collapse:collapse">
+            ${row("Cotización", e(m.quote_id ?? ""))}
+            ${row("Cliente", e(name))}
+            ${row("WhatsApp", e(m.phone ?? "—"))}
+            ${row("Email", e(email || "—"))}
+            ${row("Pedido", e(m.description ?? ""))}
+            ${delivery ? row("Entrega", e(delivery)) : ""}
+            ${row("Pagó ahora", `<strong>${money(paid)}</strong> (${e(label)})`)}
+            ${row("Total", money(total))}
+            ${row("Falta por cobrar", remaining > 0 ? `<strong style="color:#D49B9B">${money(remaining)}</strong>` : "Nada, está pagado ✅")}
+          </table>
+          ${remaining > 0 ? `<p style="margin-top:20px;color:#555">El día de la entrega, genera el link del saldo desde <strong>Admin → Cotizaciones</strong> o márcalo como pagado en efectivo/Zelle.</p>` : ""}
+          <div style="margin-top:24px;padding:16px;background:#fdf8f8;border-radius:8px;font-size:12px;color:#aaa">Stripe session: ${session.id}</div>
+        </div>
+      </div>`,
+    text: `${ownerTitle} — ${m.quote_id}\n\nCliente: ${name}\nWhatsApp: ${m.phone ?? "—"}\nEmail: ${email || "—"}\nPedido: ${m.description ?? ""}${delivery ? `\nEntrega: ${delivery}` : ""}\n\nPagó ahora: ${money(paid)} (${label})\nTotal: ${money(total)}\nFalta por cobrar: ${money(remaining)}`,
+  })
+
+  if (!email) return
+  const es = lang === "es"
+  const first = e(name.split(" ")[0] ?? "")
+  const intro = es
+    ? part === "balance"
+      ? "Recibimos el pago del saldo de tu pedido. ¡Ya está todo pagado!"
+      : part === "deposit"
+        ? "Recibimos tu anticipo y ya comenzamos a preparar tu pedido con mucho cariño."
+        : "Recibimos tu pago y ya comenzamos a preparar tu pedido con mucho cariño."
+    : part === "balance"
+      ? "We received your remaining balance. Your order is fully paid!"
+      : part === "deposit"
+        ? "We received your deposit and have started preparing your order with lots of love."
+        : "We received your payment and have started preparing your order with lots of love."
+
+  await transporter.sendMail({
+    from: '"WeMark" <we.mark026@gmail.com>',
+    to: email,
+    subject: es ? `¡Pago recibido! — WeMark ${m.quote_id}` : `Payment received! — WeMark ${m.quote_id}`,
+    html: `
+      <div style="font-family:Georgia,serif;max-width:600px;margin:0 auto;color:#333;background:#fff">
+        <div style="background:#D49B9B;padding:32px;text-align:center">
+          <h1 style="color:white;margin:0;font-size:28px;letter-spacing:2px">WeMark</h1>
+          <p style="color:rgba(255,255,255,0.85);margin:8px 0 0;font-size:13px;letter-spacing:1px">HANDCRAFTED PERSONALIZED GIFTS</p>
+        </div>
+        <div style="padding:40px 32px">
+          <h2 style="color:#D49B9B;margin-top:0;font-size:22px">${es ? `¡Gracias, ${first}!` : `Thank you, ${first}!`} 🌸</h2>
+          <p style="line-height:1.7;color:#555">${intro}</p>
+          <div style="background:#fdf8f8;border-radius:8px;padding:24px;margin:24px 0">
+            <table style="width:100%;border-collapse:collapse;color:#555">
+              ${row(es ? "Pedido" : "Order", `${e(m.quote_id ?? "")}<br><span style="font-size:13px">${e(m.description ?? "")}</span>`)}
+              ${delivery ? row(es ? "Entrega" : "Delivery", e(delivery)) : ""}
+              ${row(es ? "Pagaste" : "You paid", `<strong>${money(paid)}</strong> (${e(label)})`)}
+              ${row("Total", money(total))}
+              ${remaining > 0 ? row(es ? "Pendiente en la entrega" : "Due on delivery", `<strong style="color:#D49B9B">${money(remaining)}</strong>`) : ""}
+            </table>
+          </div>
+          <p style="line-height:1.7;color:#555">${es ? "Te escribiremos por WhatsApp con las novedades de tu pedido." : "We'll keep you posted on WhatsApp."}</p>
+          <div style="border-top:1px solid #f0e8e8;padding-top:24px;margin-top:32px;text-align:center">
+            <p style="margin:4px 0"><a href="mailto:we.mark026@gmail.com" style="color:#D49B9B;text-decoration:none">we.mark026@gmail.com</a></p>
+            <p style="margin:4px 0">📞 +1 (754) 332-8861</p>
+            <p style="margin:4px 0"><a href="https://www.instagram.com/we_mark26" style="color:#D49B9B;text-decoration:none">@we_mark26</a></p>
+          </div>
+        </div>
+        <div style="background:#f9f3f3;padding:16px;text-align:center">
+          <p style="color:#aaa;font-size:12px;margin:0">© ${new Date().getFullYear()} WeMark · Handcrafted with love 🌸</p>
+        </div>
+      </div>`,
+    text: `${es ? `¡Gracias, ${name.split(" ")[0]}!` : `Thank you, ${name.split(" ")[0]}!`}\n\n${intro}\n\n${m.quote_id} — ${m.description ?? ""}\n${es ? "Pagaste" : "You paid"}: ${money(paid)} (${label})\nTotal: ${money(total)}${remaining > 0 ? `\n${es ? "Pendiente en la entrega" : "Due on delivery"}: ${money(remaining)}` : ""}\n\nWeMark · +1 (754) 332-8861`,
   })
 }
 
@@ -52,6 +169,16 @@ export async function POST(request: Request) {
 
   if (event.type === "checkout.session.completed") {
     const session = event.data.object as Stripe.Checkout.Session
+
+    // Payment Links created from the admin quotes page.
+    if (session.metadata?.wemark_type === QUOTE_TYPE) {
+      try {
+        await handleQuotePayment(session)
+      } catch (err) {
+        console.error("Error processing quote payment:", err)
+      }
+      return NextResponse.json({ received: true })
+    }
 
     try {
       const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
