@@ -6,22 +6,31 @@ export function ServiceImage({
   src,
   alt,
   es,
+  illustrative = false,
   className = "",
 }: {
   src?: string
   alt: string
   es: boolean
+  illustrative?: boolean
   className?: string
 }) {
   if (src) {
     return (
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        className={`object-cover transition-transform duration-500 group-hover:scale-105 ${className}`}
-        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-      />
+      <>
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          className={`object-cover transition-transform duration-500 group-hover:scale-105 ${className}`}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        />
+        {illustrative && (
+          <span className="absolute bottom-3 left-3 rounded-full bg-white/85 px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
+            {es ? "Imagen ilustrativa" : "Illustration"}
+          </span>
+        )}
+      </>
     )
   }
   return (
