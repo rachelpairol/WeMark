@@ -23,7 +23,7 @@ export default function PricingCalculatorPage() {
             Calculate product costs and get a suggested selling price based on your materials, labor and margin.
           </p>
         </div>
-        <CostCalculator />
+        <CostCalculator storageKey="wemark-calculator-admin" />
       </main>
       <Footer />
     </div>
