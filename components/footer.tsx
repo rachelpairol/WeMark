@@ -50,6 +50,11 @@ export function Footer() {
                   {t("footer.contact")}
                 </Link>
               </li>
+              <li>
+                <Link href="/calculadora" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  {es ? "Calculadora de precios (gratis)" : "Free pricing calculator"}
+                </Link>
+              </li>
             </ul>
           </div>
 
