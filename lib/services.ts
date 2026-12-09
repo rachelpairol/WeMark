@@ -28,7 +28,7 @@ export const services: Service[] = [
     nameEs: "Desayunos y Regalos Sorpresa",
     description: "Surprise breakfast trays and gift sets with balloon décor, plush toys and personalized details. For birthdays, anniversaries and special dates — for him, for her, for anyone.",
     descriptionEs: "Desayunos sorpresa y sets de regalo con globos, peluches y detalles personalizados. Para cumpleaños, aniversarios y fechas especiales — para él, para ella, para quien quieras sorprender.",
-    image: "/Images/regalos-sorpresa.png",
+    image: "/Images/regalo-sorpresa-aniversario.webp",
     details: [
       "Surprise breakfast trays",
       "Personalized balloons & bubble balloons",
