@@ -39,7 +39,7 @@ export const categoryOrder: CategoryEntry[] = [
 export const shadowBoxCategory = {
   name: "Shadow Box Frames",
   nameEs: "Cuadros Shadow Box",
-  image: "/Images/mom-shadow-box-roses.jpeg",
+  image: "/Images/cuadro-elefante-bebe.webp",
   description:
     "Personalized frames with paper roses for Mother's Day, Valentine's Day, birthdays, Baby Showers, anniversaries, graduations and more.",
   descriptionEs:
