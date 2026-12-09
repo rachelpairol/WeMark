@@ -65,7 +65,7 @@ export function SurpriseGiftConfigurator() {
         id: `surprise-gift-${Date.now()}`,
         name: es ? "Regalo Sorpresa Personalizado" : "Custom Surprise Gift",
         price: total,
-        image: "/Images/regalos-sorpresa.png",
+        image: "/Images/regalo-sorpresa-aniversario.webp",
         category: "Custom",
         description: customization,
         config: { kind: "surprise-gift", plush, breakfast },
