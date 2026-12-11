@@ -8,6 +8,8 @@ export interface Service {
   image?: string
   /** The image is a drawing, not a photo of our work: shown with an "illustrative" label. */
   illustrative?: boolean
+  /** More photos of real work, shown as thumbnails next to the main image. */
+  gallery?: string[]
   details: string[]
   detailsEs: string[]
   formFields: {
@@ -29,6 +31,7 @@ export const services: Service[] = [
     description: "Surprise breakfast trays and gift sets with balloon décor, plush toys and personalized details. For birthdays, anniversaries and special dates — for him, for her, for anyone.",
     descriptionEs: "Desayunos sorpresa y sets de regalo con globos, peluches y detalles personalizados. Para cumpleaños, aniversarios y fechas especiales — para él, para ella, para quien quieras sorprender.",
     image: "/Images/regalo-sorpresa-aniversario.webp",
+    gallery: ["/Images/regalo-te-amo-mama.webp", "/Images/regalo-rosas-globo.webp", "/Images/regalo-elefante-rosa.webp"],
     details: [
       "Surprise breakfast trays",
       "Personalized balloons & bubble balloons",
@@ -56,6 +59,7 @@ export const services: Service[] = [
     description: "Handmade greeting cards, pop-up cards, invitations and thank-you cards with custom phrases, names and matching envelopes.",
     descriptionEs: "Tarjetas hechas a mano, tarjetas pop-up, invitaciones y tarjetas de agradecimiento con frases y nombres a tu gusto, y sobres a juego.",
     image: "/Images/papeleria.jpg.jpeg",
+    gallery: ["/Images/tarjeta-feliz-cumpleanos.webp"],
     details: [
       "Birthday, love & special-date cards",
       "Invitations for any event",
@@ -110,6 +114,7 @@ export const services: Service[] = [
     description: "Gift boxes, envelopes and bags personalized with phrases, names and decoration — ready to fill and give.",
     descriptionEs: "Cajas de regalo, sobres y bolsas personalizadas con frases, nombres y decoración — listas para llenar y regalar.",
     image: "/Images/cajas.jpg.jpeg",
+    gallery: ["/Images/caja-lazo-rojo.webp", "/Images/caja-grande-lazo.webp", "/Images/caja-feliz-cumple.webp"],
     details: [
       "Personalized phrases & names",
       "Boxes, envelopes & gift bags",

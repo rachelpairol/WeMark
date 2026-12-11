@@ -63,7 +63,7 @@ export function Footer() {
             <h3 className="font-serif text-lg font-semibold text-foreground mb-4">{t("footer.categories")}</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/shop/shadow-boxes" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/shop#shadow-boxes" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                   {es ? shadowBoxCategory.nameEs : shadowBoxCategory.name}
                 </Link>
               </li>
@@ -75,7 +75,7 @@ export function Footer() {
                   return (
                     <li key={entry.id}>
                       <Link
-                        href={entry.kind === "configurator" ? `/customize/${entry.id}` : `/shop#${entry.id}`}
+                        href={`/shop#${entry.id}`}
                         className="text-sm text-muted-foreground hover:text-primary transition-colors">
                         {es ? service.nameEs : service.name}
                       </Link>

@@ -40,6 +40,7 @@ export const shadowBoxCategory = {
   name: "Shadow Box Frames",
   nameEs: "Cuadros Shadow Box",
   image: "/Images/cuadro-elefante-bebe.webp",
+  gallery: ["/Images/hero-mariposa.webp", "/Images/3-IMG_2883 (1).jpg"],
   description:
     "Personalized frames with paper roses for Mother's Day, Valentine's Day, birthdays, Baby Showers, anniversaries, graduations and more.",
   descriptionEs:
