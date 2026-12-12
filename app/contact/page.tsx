@@ -1,7 +1,7 @@
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { ContactFormClient } from "@/components/contact-form-client"
-import { Mail, Phone, Instagram, Facebook, MapPin } from "lucide-react"
+import { Mail, Phone, Instagram, MapPin } from "lucide-react"
 
 export const metadata = {
   title: "Contact | WeMark",
@@ -41,7 +41,12 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p className="font-medium text-foreground">Email</p>
-                      <p className="text-muted-foreground">hello@wemark.com</p>
+                      <a
+                        href="mailto:we.mark026@gmail.com"
+                        className="text-muted-foreground hover:text-primary transition-colors"
+                      >
+                        we.mark026@gmail.com
+                      </a>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -50,7 +55,18 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p className="font-medium text-foreground">Phone</p>
-                      <p className="text-muted-foreground">(555) 123-4567</p>
+                      <a
+                        href="tel:+17543328861"
+                        className="block text-muted-foreground hover:text-primary transition-colors"
+                      >
+                        +1 (754) 332-8861
+                      </a>
+                      <a
+                        href="tel:+17865996309"
+                        className="block text-muted-foreground hover:text-primary transition-colors"
+                      >
+                        +1 (786) 599-6309
+                      </a>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -71,18 +87,24 @@ export default function ContactPage() {
                 </h3>
                 <div className="flex gap-4">
                   <a
-                    href="#"
+                    href="https://www.instagram.com/we_mark26"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
                     aria-label="Instagram"
                   >
                     <Instagram className="h-5 w-5" />
                   </a>
                   <a
-                    href="#"
+                    href="https://www.tiktok.com/@wemark37"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
-                    aria-label="Facebook"
+                    aria-label="TikTok"
                   >
-                    <Facebook className="h-5 w-5" />
+                    <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.88a8.22 8.22 0 0 0 4.81 1.54V7.01a4.85 4.85 0 0 1-1.04-.32z" />
+                    </svg>
                   </a>
                 </div>
               </div>

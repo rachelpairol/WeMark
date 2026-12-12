@@ -20,7 +20,7 @@ export const translations = {
     "hero.title.2": "Your Story",
     "hero.description":
       "Shadow box frames with paper roses, surprise breakfasts, cards, event favors, boxes and envelopes — personalized gifts and creative stationery, handmade with love just for you.",
-    "hero.cta.shop": "Customize Yours",
+    "hero.cta.shop": "Explore the Shop",
     "hero.cta.about": "Our Story",
 
     // Features
@@ -191,6 +191,7 @@ export const translations = {
     "category.Valentine's Day": "Valentine's Day",
     "category.Anniversary": "Anniversary",
     "category.Birthday": "Birthday",
+    "category.Baby Shower": "Baby Shower",
     "category.Graduation": "Graduation",
 
     // Testimonials
@@ -273,7 +274,7 @@ export const translations = {
     "hero.title.2": "Tu Historia",
     "hero.description":
       "Cuadros con rosas de papel, desayunos sorpresa, tarjetas, recuerditos para eventos, cajas y sobres \u2014 regalos personalizados y papeler\u00eda creativa, hechos a mano con amor para ti.",
-    "hero.cta.shop": "Personaliza el Tuyo",
+    "hero.cta.shop": "Ver la Tienda",
     "hero.cta.about": "Nuestra Historia",
 
     // Features
@@ -445,6 +446,7 @@ export const translations = {
     "category.Valentine's Day": "San Valent\u00edn",
     "category.Anniversary": "Aniversario",
     "category.Birthday": "Cumplea\u00f1os",
+    "category.Baby Shower": "Baby Shower",
     "category.Graduation": "Graduaci\u00f3n",
 
     // Testimonials
