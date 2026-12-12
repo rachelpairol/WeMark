@@ -3,7 +3,8 @@ import { Footer } from "@/components/footer"
 import { ShadowBoxesContent } from "@/components/shadow-boxes-content"
 
 export const metadata = {
-  title: "Shadow Boxes | WeMark - Handcrafted Shadow Boxes",
+  title: "Shadow Box Frames with Paper Roses",
+  alternates: { canonical: "/shop/shadow-boxes" },
   description: "Browse our collection of handcrafted shadow boxes with paper roses for every special occasion, or build your own.",
 }
 
