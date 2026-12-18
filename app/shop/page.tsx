@@ -130,38 +130,58 @@ function Actions({ view, es }: { view: CategoryView; es: boolean }) {
   )
 }
 
-/** A gift category as its own section: photo gallery on one side, details on the other. */
-function CategorySection({ view, es, index }: { view: CategoryView; es: boolean; index: number }) {
+/** Main photo plus clickable thumbnails (when the category has more than one photo). */
+function PhotoGallery({
+  view,
+  es,
+  frameClass,
+  thumbsClass,
+}: {
+  view: CategoryView
+  es: boolean
+  frameClass: string
+  thumbsClass: string
+}) {
   const photos = view.image ? [view.image, ...view.gallery] : []
   const [current, setCurrent] = useState(0)
+
+  return (
+    <>
+      <div className={`group relative aspect-[4/3] overflow-hidden bg-secondary/20 ${frameClass}`}>
+        <ServiceImage src={photos[current]} alt={view.name} es={es} illustrative={view.illustrative} />
+        {view.badge && <Badge badge={view.badge} />}
+      </div>
+      {photos.length > 1 && (
+        <div className={`grid ${photos.length > 4 ? "grid-cols-5 gap-2" : "grid-cols-4 gap-3"} ${thumbsClass}`}>
+          {photos.map((src, i) => (
+            <button
+              key={src}
+              type="button"
+              onClick={() => setCurrent(i)}
+              aria-label={es ? `Ver foto ${i + 1}` : `Show photo ${i + 1}`}
+              aria-current={i === current}
+              className={`relative aspect-[4/3] overflow-hidden rounded-lg border-2 transition ${
+                i === current ? "border-primary" : "border-transparent opacity-80 hover:opacity-100"
+              }`}
+            >
+              <Image src={src} alt={`${view.name} — ${es ? "foto" : "photo"} ${i + 1}`} fill className="object-cover" sizes="(max-width: 1024px) 25vw, 140px" />
+            </button>
+          ))}
+        </div>
+      )}
+    </>
+  )
+}
+
+/** A gift category as its own section: photo gallery on one side, details on the other. */
+function CategorySection({ view, es, index }: { view: CategoryView; es: boolean; index: number }) {
   const reverse = index % 2 === 1
 
   return (
     <section id={view.id} className={`scroll-mt-20 py-16 lg:py-20 ${reverse ? "bg-secondary/20" : ""}`}>
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8">
         <div className={reverse ? "lg:order-2" : ""}>
-          <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-secondary/20 shadow-lg">
-            <ServiceImage src={photos[current]} alt={view.name} es={es} illustrative={view.illustrative} />
-            {view.badge && <Badge badge={view.badge} />}
-          </div>
-          {photos.length > 1 && (
-            <div className="mt-3 grid grid-cols-4 gap-3">
-              {photos.map((src, i) => (
-                <button
-                  key={src}
-                  type="button"
-                  onClick={() => setCurrent(i)}
-                  aria-label={es ? `Ver foto ${i + 1}` : `Show photo ${i + 1}`}
-                  aria-current={i === current}
-                  className={`relative aspect-[4/3] overflow-hidden rounded-lg border-2 transition ${
-                    i === current ? "border-primary" : "border-transparent opacity-80 hover:opacity-100"
-                  }`}
-                >
-                  <Image src={src} alt={`${view.name} — ${es ? "foto" : "photo"} ${i + 1}`} fill className="object-cover" sizes="(max-width: 1024px) 25vw, 140px" />
-                </button>
-              ))}
-            </div>
-          )}
+          <PhotoGallery view={view} es={es} frameClass="rounded-2xl shadow-lg" thumbsClass="mt-3" />
         </div>
 
         <div>
@@ -181,10 +201,7 @@ function CategorySection({ view, es, index }: { view: CategoryView; es: boolean;
 function CategoryCard({ view, es }: { view: CategoryView; es: boolean }) {
   return (
     <div id={view.id} className={`${CARD_CLASS} ${view.badge?.strong ? "border-primary/30" : "border-border"}`}>
-      <div className="relative aspect-[4/3] overflow-hidden bg-secondary/20">
-        <ServiceImage src={view.image} alt={view.name} es={es} illustrative={view.illustrative} />
-        {view.badge && <Badge badge={view.badge} />}
-      </div>
+      <PhotoGallery view={view} es={es} frameClass="" thumbsClass="px-6 pt-4" />
       <div className="flex flex-1 flex-col p-6">
         <h3 className="font-serif text-xl font-bold text-foreground">{view.name}</h3>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{view.description}</p>

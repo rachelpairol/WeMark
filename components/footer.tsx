@@ -55,6 +55,11 @@ export function Footer() {
                   {es ? "Calculadora de precios (gratis)" : "Free pricing calculator"}
                 </Link>
               </li>
+              <li>
+                <Link href="/materiales" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  {es ? "Mis materiales" : "My materials"}
+                </Link>
+              </li>
             </ul>
           </div>
 
