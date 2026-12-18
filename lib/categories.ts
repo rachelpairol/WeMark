@@ -1,3 +1,6 @@
+import { products } from "@/lib/products"
+import { SHADOW_BOX_BASE_PRICE } from "@/lib/pricing"
+
 export type CategoryKind = "catalog" | "configurator" | "quote"
 export type CategoryGroup = "gifts" | "business"
 
@@ -45,5 +48,6 @@ export const shadowBoxCategory = {
     "Personalized frames with paper roses for Mother's Day, Valentine's Day, birthdays, Baby Showers, anniversaries, graduations and more.",
   descriptionEs:
     "Cuadros personalizados con rosas de papel para el Día de la Madre, San Valentín, cumpleaños, Baby Shower, aniversarios, graduaciones y más.",
-  priceFrom: 65,
+  // Lowest price a customer can actually pay: the configurator base or the cheapest catalog box.
+  priceFrom: Math.min(SHADOW_BOX_BASE_PRICE, ...products.map((p) => p.price)),
 }

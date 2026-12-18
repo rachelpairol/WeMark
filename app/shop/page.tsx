@@ -11,12 +11,13 @@ import { Button } from "@/components/ui/button"
 import { services, type Service } from "@/lib/services"
 import { categoryGroups, categoryOrder, shadowBoxCategory, type CategoryEntry, type CategoryGroup } from "@/lib/categories"
 import { useI18n } from "@/lib/i18n"
+import { SURPRISE_GIFT_BASE_PRICE, TSHIRT_PRICE } from "@/lib/pricing"
 import { whatsappLink } from "@/lib/whatsapp"
 import { Heart, MessageCircle } from "lucide-react"
 
 const CONFIGURATOR_PRICE_FROM: Record<string, number> = {
-  "custom-tshirts": 30,
-  "surprise-gifts": 60,
+  "custom-tshirts": TSHIRT_PRICE,
+  "surprise-gifts": SURPRISE_GIFT_BASE_PRICE,
 }
 
 const CARD_CLASS =
