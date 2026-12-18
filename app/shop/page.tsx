@@ -3,6 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
+import { Reveal } from "@/components/reveal"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { QuoteDialog } from "@/components/quote-dialog"
@@ -178,7 +179,7 @@ function CategorySection({ view, es, index }: { view: CategoryView; es: boolean;
 
   return (
     <section id={view.id} className={`scroll-mt-20 py-16 lg:py-20 ${reverse ? "bg-secondary/20" : ""}`}>
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8">
+      <Reveal className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8">
         <div className={reverse ? "lg:order-2" : ""}>
           <PhotoGallery view={view} es={es} frameClass="rounded-2xl shadow-lg" thumbsClass="mt-3" />
         </div>
@@ -191,7 +192,7 @@ function CategorySection({ view, es, index }: { view: CategoryView; es: boolean;
             <Actions view={view} es={es} />
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   )
 }
