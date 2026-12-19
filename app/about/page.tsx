@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button"
 import { ArrowRight, Heart, Sparkles, Users } from "lucide-react"
 
 export const metadata = {
-  title: "About | WeMark - Handcrafted with Love",
+  title: "About Us — Handcrafted with Love",
+  alternates: { canonical: "/about" },
   description: "Learn about WeMark and our passion for creating beautiful handcrafted shadow boxes.",
 }
 

@@ -160,11 +160,12 @@ function PhotoGallery({
               type="button"
               onClick={() => setCurrent(i)}
               aria-label={es ? `Ver foto ${i + 1}` : `Show photo ${i + 1}`}
+              aria-current={i === current}
               className={`relative aspect-[4/3] overflow-hidden rounded-lg border-2 transition ${
                 i === current ? "border-primary" : "border-transparent opacity-80 hover:opacity-100"
               }`}
             >
-              <Image src={src} alt="" fill className="object-cover" sizes="(max-width: 1024px) 25vw, 140px" />
+              <Image src={src} alt={`${view.name} — ${es ? "foto" : "photo"} ${i + 1}`} fill className="object-cover" sizes="(max-width: 1024px) 25vw, 140px" />
             </button>
           ))}
         </div>

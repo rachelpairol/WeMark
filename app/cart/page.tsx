@@ -3,7 +3,8 @@ import { Footer } from "@/components/footer"
 import { CartContent } from "@/components/cart-content"
 
 export const metadata = {
-  title: "Cart | WeMark",
+  title: "Cart",
+  robots: { index: false, follow: false },
   description: "Review your WeMark shopping cart.",
 }
 

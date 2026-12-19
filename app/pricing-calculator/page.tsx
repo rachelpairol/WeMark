@@ -3,7 +3,8 @@ import { Footer } from "@/components/footer"
 import { CostCalculator } from "@/components/cost-calculator"
 
 export const metadata = {
-  title: "Pricing Calculator | WeMark",
+  title: "Pricing Calculator",
+  robots: { index: false, follow: false },
   description: "Internal cost calculator for WeMark products.",
 }
 

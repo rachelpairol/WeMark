@@ -4,7 +4,8 @@ import { ContactFormClient } from "@/components/contact-form-client"
 import { Mail, Phone, Instagram, Facebook, MapPin } from "lucide-react"
 
 export const metadata = {
-  title: "Contact | WeMark",
+  title: "Contact Us",
+  alternates: { canonical: "/contact" },
   description: "Get in touch with WeMark for custom orders, questions, or collaborations.",
 }
 

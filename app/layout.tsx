@@ -7,6 +7,7 @@ import { CartProvider } from "@/components/cart-context"
 import { I18nProvider } from "@/lib/i18n"
 import { PhotosProvider } from "@/lib/photos-context"
 import { WhatsAppButton } from "@/components/whatsapp-button"
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site"
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -21,9 +22,36 @@ const nunito = Nunito({
 })
 
 export const metadata: Metadata = {
-  title: "WeMark | Personalized Gifts & Creative Stationery",
-  description:
-    "Handmade personalized gifts: shadow box frames with paper roses, surprise breakfasts, cards and invitations, event favors, custom boxes and envelopes.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "WeMark | Personalized Handmade Gifts in Miami",
+    template: "%s | WeMark",
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: [
+    "personalized gifts Miami",
+    "shadow box paper roses",
+    "surprise breakfast Miami",
+    "regalos personalizados Miami",
+    "desayunos sorpresa Miami",
+    "cuadros con rosas de papel",
+    "event favors",
+    "recuerditos para eventos",
+  ],
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_US",
+    alternateLocale: ["es_US"],
+    title: "WeMark | Personalized Handmade Gifts in Miami",
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "WeMark | Personalized Handmade Gifts in Miami",
+    description: SITE_DESCRIPTION,
+  },
 }
 
 export default function RootLayout({

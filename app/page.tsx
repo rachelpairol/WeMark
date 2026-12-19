@@ -9,6 +9,11 @@ import { HowItWorksSection } from "@/components/how-it-works-section"
 import { CTASection } from "@/components/cta-section"
 import { Footer } from "@/components/footer"
 import { Reveal } from "@/components/reveal"
+import { JsonLd, businessJsonLd } from "@/components/json-ld"
+
+export const metadata = {
+  alternates: { canonical: "/" },
+}
 
 export default function Page() {
   return (
@@ -25,6 +30,7 @@ export default function Page() {
         <Reveal><CTASection /></Reveal>
       </main>
       <Footer />
+      <JsonLd data={businessJsonLd} />
     </div>
   )
 }

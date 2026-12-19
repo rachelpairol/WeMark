@@ -4,7 +4,8 @@ import { CostCalculator } from "@/components/cost-calculator"
 import { CalculatorIntro, CalculatorOutro } from "./intro"
 
 export const metadata = {
-  title: "Calculadora de precios para manualidades | WeMark",
+  title: "Calculadora de precios para manualidades",
+  alternates: { canonical: "/calculadora" },
   description:
     "Calcula cuánto cobrar por tus cuadros, tarjetas, cajas y recuerditos: materiales, tiempo, gastos fijos y ganancia. Gratis y sin registrarte.",
 }

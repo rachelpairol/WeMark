@@ -15,7 +15,7 @@ const CONFIGURATORS = {
     titleEs: "Personaliza el Tuyo",
     description: "Choose your shape, flower color, phrase and add-ons. The price updates as you build it.",
     descriptionEs: "Elige la forma, el color de las flores, la frase y los extras. El precio se actualiza mientras lo armas.",
-    metaTitle: "Customize Your Shadow Box | WeMark",
+    metaTitle: "Customize Your Shadow Box",
     metaDescription: "Build your personalized shadow box — choose shape, color, phrase, lights and photos.",
     Component: ShadowBoxConfigurator,
   },
@@ -26,7 +26,7 @@ const CONFIGURATORS = {
     titleEs: "Personaliza la Tuya",
     description: "Choose the color, size and the name or phrase you want in vinyl. The price updates as you build it.",
     descriptionEs: "Elige el color, la talla y el nombre o frase que quieres en vinyl. El precio se actualiza mientras lo armas.",
-    metaTitle: "Customize Your T-Shirt | WeMark",
+    metaTitle: "Customize Your T-Shirt",
     metaDescription: "Build your personalized t-shirt — choose color, size and your name or phrase.",
     Component: TshirtConfigurator,
   },
@@ -37,7 +37,7 @@ const CONFIGURATORS = {
     titleEs: "Personaliza el Tuyo",
     description: "Choose the occasion, add a plush toy or breakfast tray, and personalize your message.",
     descriptionEs: "Elige la ocasión, agrega un peluche o bandeja de desayuno, y personaliza tu mensaje.",
-    metaTitle: "Surprise Breakfasts & Gifts | WeMark",
+    metaTitle: "Surprise Breakfasts & Gifts",
     metaDescription: "Build your personalized surprise breakfast or gift — breakfast trays, balloons and plush toys.",
     Component: SurpriseGiftConfigurator,
   },
@@ -48,7 +48,7 @@ const CONFIGURATORS = {
     titleEs: "Crea Tus Tarjetas de Presentación",
     description: "Choose your card style, quantity and design options to create the perfect cards for your business.",
     descriptionEs: "Elige el estilo de tarjeta, la cantidad y las opciones de diseño para crear las tarjetas perfectas para tu negocio.",
-    metaTitle: "Create Your Business Cards | WeMark",
+    metaTitle: "Create Your Business Cards",
     metaDescription: "Choose your card style, quantity and design options to create the perfect business cards for your brand.",
     Component: BusinessCardConfigurator,
   },
@@ -67,6 +67,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   return {
     title: config.metaTitle,
     description: config.metaDescription,
+    alternates: { canonical: `/customize/${category}` },
   }
 }
 
