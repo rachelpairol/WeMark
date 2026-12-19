@@ -8,6 +8,7 @@ import {FAQSection} from "@/components/faq-section"
 import { HowItWorksSection } from "@/components/how-it-works-section"
 import { CTASection } from "@/components/cta-section"
 import { Footer } from "@/components/footer"
+import { Reveal } from "@/components/reveal"
 import { JsonLd, businessJsonLd } from "@/components/json-ld"
 
 export const metadata = {
@@ -20,13 +21,13 @@ export default function Page() {
       <Header />
       <main className="flex-1">
         <HeroSection />
-        <FeaturesSection />
-        <HowItWorksSection />
-        <FeaturedProducts />
-        <ServicesTeaser />
-        <TestimonialsSection />
-        <FAQSection />
-        <CTASection />
+        <Reveal><FeaturesSection /></Reveal>
+        <Reveal><HowItWorksSection /></Reveal>
+        <Reveal><FeaturedProducts /></Reveal>
+        <Reveal><ServicesTeaser /></Reveal>
+        <Reveal><TestimonialsSection /></Reveal>
+        <Reveal><FAQSection /></Reveal>
+        <Reveal><CTASection /></Reveal>
       </main>
       <Footer />
       <JsonLd data={businessJsonLd} />
