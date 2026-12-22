@@ -2,7 +2,9 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowRight, ShoppingBag, MessageCircle } from "lucide-react"
+import { ArrowRight, ShoppingBag } from "lucide-react"
+import { WhatsAppIcon } from "@/components/whatsapp-icon"
+import { whatsappLink } from "@/lib/whatsapp"
 import { Button } from "@/components/ui/button"
 import { useCart } from "@/components/cart-context"
 import { products } from "@/lib/products"
@@ -107,7 +109,7 @@ export function FeaturedProducts() {
                 </Link>
                 <div className="flex flex-1 flex-col p-5">
                   <span className="inline-flex w-fit rounded-full bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">
-                    {es ? "Servicio" : "Service"}
+                    {es ? "A tu medida" : "Made to order"}
                   </span>
                   <Link href={`/shop#${s.id}`}>
                     <h3 className="mt-3 font-serif text-xl font-semibold leading-snug text-foreground transition-colors hover:text-primary">
@@ -122,10 +124,14 @@ export function FeaturedProducts() {
                       {es ? "Precio según pedido" : "Price on request"}
                     </span>
                     <Button asChild size="sm" className="gap-2 font-semibold transition-all duration-200 hover:-translate-y-[2px] hover:shadow-lg">
-                      <Link href={`/shop#${s.id}`}>
-                        <MessageCircle className="h-4 w-4" />
-                        {es ? "Cotizar" : "Get quote"}
-                      </Link>
+                      <a
+                        href={whatsappLink(es ? `¡Hola WeMark! Quiero cotizar: ${s.nameEs}.` : `Hi WeMark! I would like a quote for: ${s.name}.`)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <WhatsAppIcon className="h-4 w-4" />
+                        {es ? "Cotizar por WhatsApp" : "Quote on WhatsApp"}
+                      </a>
                     </Button>
                   </div>
                 </div>

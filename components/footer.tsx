@@ -13,7 +13,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-border bg-secondary/30">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 pb-24 md:pb-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand */}
           <div className="md:col-span-1">
@@ -34,29 +34,32 @@ export function Footer() {
           {/* Quick Links */}
           <div>
             <h3 className="font-serif text-lg font-semibold text-foreground mb-4">{t("footer.quickLinks")}</h3>
-            <ul className="space-y-2">
+            <ul className="md:space-y-1">
               <li>
-                <Link href="/shop" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/shop" className="inline-flex min-h-[44px] items-center text-sm text-muted-foreground hover:text-primary transition-colors md:min-h-0 md:py-1">
                   {t("footer.shopAll")}
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/about" className="inline-flex min-h-[44px] items-center text-sm text-muted-foreground hover:text-primary transition-colors md:min-h-0 md:py-1">
                   {t("footer.aboutUs")}
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/contact" className="inline-flex min-h-[44px] items-center text-sm text-muted-foreground hover:text-primary transition-colors md:min-h-0 md:py-1">
                   {t("footer.contact")}
                 </Link>
               </li>
+            </ul>
+            <h3 className="mt-6 mb-2 font-serif text-base font-semibold text-foreground">{es ? "Para artesanas" : "For makers"}</h3>
+            <ul className="md:space-y-1">
               <li>
-                <Link href="/calculadora" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/calculadora" className="inline-flex min-h-[44px] items-center text-sm text-muted-foreground hover:text-primary transition-colors md:min-h-0 md:py-1">
                   {es ? "Calculadora de precios (gratis)" : "Free pricing calculator"}
                 </Link>
               </li>
               <li>
-                <Link href="/materiales" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/materiales" className="inline-flex min-h-[44px] items-center text-sm text-muted-foreground hover:text-primary transition-colors md:min-h-0 md:py-1">
                   {es ? "Mis materiales" : "My materials"}
                 </Link>
               </li>
@@ -66,9 +69,9 @@ export function Footer() {
           {/* Categories */}
           <div>
             <h3 className="font-serif text-lg font-semibold text-foreground mb-4">{t("footer.categories")}</h3>
-            <ul className="space-y-2">
+            <ul className="md:space-y-1">
               <li>
-                <Link href="/shop#shadow-boxes" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/shop#shadow-boxes" className="inline-flex min-h-[44px] items-center text-sm text-muted-foreground hover:text-primary transition-colors md:min-h-0 md:py-1">
                   {es ? shadowBoxCategory.nameEs : shadowBoxCategory.name}
                 </Link>
               </li>
@@ -81,14 +84,14 @@ export function Footer() {
                     <li key={entry.id}>
                       <Link
                         href={`/shop#${entry.id}`}
-                        className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                        className="inline-flex min-h-[44px] items-center text-sm text-muted-foreground hover:text-primary transition-colors md:min-h-0 md:py-1">
                         {es ? service.nameEs : service.name}
                       </Link>
                     </li>
                   )
                 })}
               <li>
-                <Link href="/shop#business" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/shop#business" className="inline-flex min-h-[44px] items-center text-sm text-muted-foreground hover:text-primary transition-colors md:min-h-0 md:py-1">
                   {es ? "Para tu negocio" : "For your business"}
                 </Link>
               </li>
@@ -102,7 +105,7 @@ export function Footer() {
               <li>
                 <a
                   href="mailto:we.mark026@gmail.com"
-                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+                  className="flex min-h-[44px] items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors md:min-h-0"
                 >
                   <Mail className="h-4 w-4 text-primary shrink-0" />
                   we.mark026@gmail.com
@@ -111,7 +114,7 @@ export function Footer() {
               <li>
                 <a
                   href="tel:+17543328861"
-                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+                  className="flex min-h-[44px] items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors md:min-h-0"
                 >
                   <Phone className="h-4 w-4 text-primary shrink-0" />
                   +1 (754) 332-8861
@@ -120,7 +123,7 @@ export function Footer() {
               <li>
                 <a
                   href="tel:+17865996309"
-                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+                  className="flex min-h-[44px] items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors md:min-h-0"
                 >
                   <Phone className="h-4 w-4 text-primary shrink-0" />
                   +1 (786) 599-6309
@@ -132,7 +135,7 @@ export function Footer() {
                 href="https://www.instagram.com/we_mark26"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
+                className="-m-2.5 inline-flex h-11 w-11 items-center justify-center text-muted-foreground hover:text-primary transition-colors"
                 aria-label="Instagram"
               >
                 <Instagram className="h-5 w-5" />
@@ -141,7 +144,7 @@ export function Footer() {
                 href="https://www.tiktok.com/@wemark37"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
+                className="-m-2.5 inline-flex h-11 w-11 items-center justify-center text-muted-foreground hover:text-primary transition-colors"
                 aria-label="TikTok"
               >
                 <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

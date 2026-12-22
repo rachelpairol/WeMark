@@ -122,24 +122,34 @@
     animation-delay: var(--wm-delay, 0ms);
   }
   .wm-pop-in {
-    animation:
-      wm-pop-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both,
-      wm-float 6s ease-in-out infinite;
-    animation-delay: var(--wm-delay, 0ms), calc(var(--wm-delay, 0ms) + 900ms);
+    animation: wm-pop-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--wm-delay, 0ms);
+  }
+  /* The gentle float only on large screens: on phones it is constant motion. */
+  @media (min-width: 1024px) {
+    .wm-pop-in {
+      animation:
+        wm-pop-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both,
+        wm-float 6s ease-in-out infinite;
+      animation-delay: var(--wm-delay, 0ms), calc(var(--wm-delay, 0ms) + 900ms);
+    }
   }
   .wm-petal {
     animation: wm-petal var(--wm-duration, 14s) linear infinite;
     animation-delay: var(--wm-delay, 0s);
   }
 
-  .wm-reveal {
+  /* Hidden only once JS is running (html.js), so content never stays invisible without it. */
+  .js .wm-reveal {
     opacity: 0;
     transform: translateY(32px);
+  }
+  .wm-reveal {
     transition:
       opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
       transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .wm-reveal.is-visible {
+  .js .wm-reveal.is-visible {
     opacity: 1;
     transform: none;
   }
