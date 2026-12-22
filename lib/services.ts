@@ -114,7 +114,7 @@ export const services: Service[] = [
     description: "Gift boxes, envelopes and bags personalized with phrases, names and decoration — ready to fill and give.",
     descriptionEs: "Cajas de regalo, sobres y bolsas personalizadas con frases, nombres y decoración — listas para llenar y regalar.",
     image: "/Images/cajas.jpg.jpeg",
-    gallery: ["/Images/caja-lazo-rojo.webp", "/Images/caja-grande-lazo.webp", "/Images/caja-feliz-cumple.webp"],
+    gallery: ["/Images/caja-lazo-rojo.webp", "/Images/caja-grande-lazo.webp", "/Images/caja-feliz-cumple.webp", "/Images/caja-dorada-dia-padre.webp"],
     details: [
       "Personalized phrases & names",
       "Boxes, envelopes & gift bags",
@@ -196,6 +196,7 @@ export const services: Service[] = [
     description: "T-shirts personalized with textile vinyl. Names, phrases, logos and custom designs — by unit or in bulk.",
     descriptionEs: "Camisetas personalizadas con vinyl textil. Nombres, frases, logos y diseños a tu gusto — por unidad o en cantidad.",
     image: "/Images/camisetas.jpg",
+    gallery: ["/Images/camiseta-papa-del-rey.webp", "/Images/camiseta-capitulo-12.webp"],
     details: [
       "High-durability textile vinyl",
       "All colors & sizes available",

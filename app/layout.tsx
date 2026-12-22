@@ -32,7 +32,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Lets CSS hide reveal-on-scroll content only when JS can show it again. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className={`${cormorant.variable} ${nunito.variable} font-sans antialiased`}>
         <I18nProvider>
           <CartProvider>

@@ -20,8 +20,12 @@ export const translations = {
     "hero.title.2": "Your Story",
     "hero.description":
       "Shadow box frames with paper roses, surprise breakfasts, cards, event favors, boxes and envelopes — personalized gifts and creative stationery, handmade with love just for you.",
-    "hero.cta.shop": "Explore the Shop",
+    "hero.cta.shop": "See the gifts",
     "hero.cta.about": "Our Story",
+    "hero.cta.whatsapp": "Order on WhatsApp",
+    "hero.cta.whatsappMessage": "Hi WeMark! I would like to order a personalized gift.",
+    "hero.trust.handmade": "Handmade, one of a kind",
+    "hero.trust.local": "Local delivery in South Florida",
 
     // Features
     "features.title": "Why Choose WeMark",
@@ -54,6 +58,8 @@ export const translations = {
 "finalCta.subtitle":
   "Create a personalized gift that captures your most meaningful moments and turns them into something unforgettable.",
 "finalCta.button": "Create Your Gift",
+    "finalCta.whatsapp": "Order on WhatsApp",
+    "finalCta.trust": "Handmade with care · Personalized for your story · Gift-ready packaging",
 
     // Product Card
     "product.addToCart": "Add to Cart",
@@ -196,7 +202,7 @@ export const translations = {
 
     // Testimonials
     "testimonials.badge": "Loved by customers",
-    "testimonials.title": "Reviews that build trust",
+    "testimonials.title": "What our customers say",
     "testimonials.subtitle":
       "Thoughtful gifts create emotional reactions — and that’s exactly what our customers remember most.",
 
@@ -274,8 +280,12 @@ export const translations = {
     "hero.title.2": "Tu Historia",
     "hero.description":
       "Cuadros con rosas de papel, desayunos sorpresa, tarjetas, recuerditos para eventos, cajas y sobres \u2014 regalos personalizados y papeler\u00eda creativa, hechos a mano con amor para ti.",
-    "hero.cta.shop": "Ver la Tienda",
+    "hero.cta.shop": "Ver los regalos",
     "hero.cta.about": "Nuestra Historia",
+    "hero.cta.whatsapp": "Pide por WhatsApp",
+    "hero.cta.whatsappMessage": "¡Hola WeMark! Quiero pedir un regalo personalizado.",
+    "hero.trust.handmade": "Hecho a mano, pieza única",
+    "hero.trust.local": "Entrega local en el sur de Florida",
 
     // Features
     "features.title": "Por Qu\u00e9 Elegir WeMark",
@@ -309,6 +319,8 @@ export const translations = {
 "finalCta.subtitle":
   "Crea un regalo personalizado que capture tus momentos más importantes y los convierta en algo inolvidable.",
 "finalCta.button": "Crea Tu Regalo",
+    "finalCta.whatsapp": "Pide por WhatsApp",
+    "finalCta.trust": "Hecho a mano con cariño · Personalizado con tu historia · Listo para regalar",
 
     // Product Card
     "product.addToCart": "Agregar al Carrito",
@@ -451,7 +463,7 @@ export const translations = {
 
     // Testimonials
 "testimonials.badge": "Amado por nuestros clientes",
-"testimonials.title": "Opiniones que generan confianza",
+"testimonials.title": "Lo que dicen nuestros clientes",
 "testimonials.subtitle":
   "Los regalos con significado crean emociones reales — y eso es lo que nuestros clientes más recuerdan.",
 
@@ -529,11 +541,23 @@ const I18nContext = createContext<I18nContextType | undefined>(undefined);
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("en");
 
-  // Remember the chosen language across reloads and the Stripe redirect.
+  // Pick the language: a ?lang= link (e.g. from the Instagram bio) wins and is
+  // remembered; then the visitor's saved choice; then the phone's language.
   useEffect(() => {
     try {
+      const fromUrl = new URLSearchParams(window.location.search).get("lang");
+      if (fromUrl === "en" || fromUrl === "es") {
+        setLocaleState(fromUrl);
+        localStorage.setItem("wemark-locale", fromUrl);
+        return;
+      }
       const saved = localStorage.getItem("wemark-locale");
-      if (saved === "en" || saved === "es") setLocaleState(saved);
+      if (saved === "en" || saved === "es") {
+        setLocaleState(saved);
+        return;
+      }
+      const prefersSpanish = (navigator.languages ?? [navigator.language]).some((l) => l?.toLowerCase().startsWith("es"));
+      if (prefersSpanish) setLocaleState("es");
     } catch {}
   }, []);
 

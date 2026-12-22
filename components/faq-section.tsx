@@ -31,11 +31,7 @@ export function FAQSection() {
     <section id="faq" className="bg-secondary/20 py-16 lg:py-24">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-block rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-primary">
-            {t("faq.badge")}
-          </span>
-
-          <h2 className="mt-5 font-serif text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl leading-tight text-balance">
+          <h2 className="font-serif text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl leading-tight text-balance">
             {t("faq.title")}
           </h2>
 
@@ -56,6 +52,8 @@ export function FAQSection() {
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : index)}
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${index}`}
                   className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition hover:bg-muted/40"
                 >
                   <span className="text-base font-semibold text-foreground sm:text-lg">
@@ -63,6 +61,7 @@ export function FAQSection() {
                   </span>
 
                   <ChevronDown
+                    aria-hidden
                     className={`h-5 w-5 shrink-0 text-primary transition-transform duration-300 ${
                       isOpen ? "rotate-180" : ""
                     }`}
@@ -70,7 +69,7 @@ export function FAQSection() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-6 pb-6">
+                  <div id={`faq-answer-${index}`} className="px-6 pb-6">
                     <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
                       {faq.answer}
                     </p>

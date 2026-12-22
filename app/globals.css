@@ -17,7 +17,8 @@
     --card-foreground: 0 0% 15%;
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 15%;
-    --primary: 5 60% 72%;
+    --primary: 5 45% 45%;
+    --blush: 5 60% 72%;
     --primary-foreground: 0 0% 100%;
     --secondary: 30 20% 96%;
     --secondary-foreground: 0 0% 15%;
@@ -52,7 +53,8 @@
     --card-foreground: 30 20% 95%;
     --popover: 0 0% 12%;
     --popover-foreground: 30 20% 95%;
-    --primary: 5 60% 72%;
+    --primary: 5 45% 45%;
+    --blush: 5 60% 72%;
     --primary-foreground: 0 0% 100%;
     --secondary: 0 0% 18%;
     --secondary-foreground: 30 20% 95%;
@@ -92,4 +94,67 @@
   html {
     scroll-padding-top: 5rem;
   }
+}
+
+/* ---------- Motion: hero entrance, floating photos, petals, reveal on scroll ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes wm-fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes wm-pop-in {
+    from { opacity: 0; transform: translateY(32px) scale(0.92) rotate(var(--wm-tilt, 0deg)); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes wm-float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -10px; }
+  }
+  @keyframes wm-petal {
+    0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+    10% { opacity: var(--wm-petal-opacity, 0.7); }
+    90% { opacity: var(--wm-petal-opacity, 0.7); }
+    100% { transform: translate3d(var(--wm-drift, 60px), 110vh, 0) rotate(var(--wm-spin, 360deg)); opacity: 0; }
+  }
+
+  .wm-fade-up {
+    animation: wm-fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--wm-delay, 0ms);
+  }
+  .wm-pop-in {
+    animation: wm-pop-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--wm-delay, 0ms);
+  }
+  /* The gentle float only on large screens: on phones it is constant motion. */
+  @media (min-width: 1024px) {
+    .wm-pop-in {
+      animation:
+        wm-pop-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both,
+        wm-float 6s ease-in-out infinite;
+      animation-delay: var(--wm-delay, 0ms), calc(var(--wm-delay, 0ms) + 900ms);
+    }
+  }
+  .wm-petal {
+    animation: wm-petal var(--wm-duration, 14s) linear infinite;
+    animation-delay: var(--wm-delay, 0s);
+  }
+
+  /* Hidden only once JS is running (html.js), so content never stays invisible without it. */
+  .js .wm-reveal {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  .wm-reveal {
+    transition:
+      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .js .wm-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-petal { display: none; }
 }

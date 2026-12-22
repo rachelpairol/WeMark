@@ -104,7 +104,7 @@ export function Header() {
             href="/customize/shadow-boxes"
             className="hidden sm:inline-flex h-10 items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-md transition-all duration-200 ease-out hover:-translate-y-[2px] hover:shadow-lg"
           >
-            {locale === "es" ? "Personaliza el tuyo" : "Customize Yours"}
+            {locale === "es" ? "Personaliza tu cuadro" : "Design your shadow box"}
           </Link>
 
           {/* Mobile menu (the desktop nav is hidden below lg) */}
@@ -145,7 +145,7 @@ export function Header() {
                     href="/customize/shadow-boxes"
                     className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-md"
                   >
-                    {es ? "Personaliza el tuyo" : "Customize Yours"}
+                    {es ? "Personaliza tu cuadro" : "Design your shadow box"}
                   </Link>
                 </SheetClose>
               </div>

@@ -1,15 +1,19 @@
 "use client"
 
-import { createContext, useContext, useState, useEffect, type ReactNode } from "react"
+import { createContext, useContext, useState, useEffect, useRef, type ReactNode } from "react"
+import { CartNotice } from "@/components/cart-notice"
+import { useI18n } from "@/lib/i18n"
 import { MAX_LINE_QUANTITY, type PricedConfig } from "@/lib/pricing"
 
 export interface Product {
   id: string
   name: string
+  nameEs?: string
   price: number
   image: string
   category: string
   description: string
+  descriptionEs?: string
   // Options that determine the price of a configurator item; the server
   // recomputes the price from these (see lib/pricing.ts).
   config?: PricedConfig
@@ -36,6 +40,13 @@ const CartContext = createContext<CartContextType | undefined>(undefined)
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([])
   const [hydrated, setHydrated] = useState(false)
+  const [notice, setNotice] = useState<string | null>(null)
+  const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const { locale } = useI18n()
+
+  useEffect(() => () => {
+    if (noticeTimer.current) clearTimeout(noticeTimer.current)
+  }, [])
 
   useEffect(() => {
     try {
@@ -52,6 +63,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [items, hydrated])
 
   const addToCart = (product: Product, customization?: string, photos?: string[]) => {
+    setNotice(locale === "es" ? product.nameEs ?? product.name : product.name)
+    if (noticeTimer.current) clearTimeout(noticeTimer.current)
+    noticeTimer.current = setTimeout(() => setNotice(null), 4000)
     setItems((prev) => {
       const existing = prev.find((item) => item.id === product.id && item.customization === customization)
       if (existing) {
@@ -109,6 +123,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       }}
     >
       {children}
+      <CartNotice name={notice} onClose={() => setNotice(null)} />
     </CartContext.Provider>
   )
 }
