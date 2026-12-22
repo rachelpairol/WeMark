@@ -5,7 +5,8 @@ import { Star } from "lucide-react"
 
 
 export function TestimonialsSection() {
-    const { t } = useI18n()
+    const { t, locale } = useI18n()
+    const es = locale === "es"
     
 const testimonials = [
   {
@@ -43,9 +44,9 @@ const testimonials = [
               key={review.name}
               className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-[4px] hover:shadow-xl"
             >
-              <div className="flex items-center gap-1 text-primary">
+              <div role="img" aria-label={es ? "5 de 5 estrellas" : "5 out of 5 stars"} className="flex items-center gap-1 text-primary">
                 {Array.from({ length: 5 }).map((_, index) => (
-                  <Star key={index} className="h-4 w-4 fill-current" />
+                  <Star key={index} className="h-4 w-4 fill-current" aria-hidden />
                 ))}
               </div>
 
