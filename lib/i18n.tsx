@@ -197,8 +197,8 @@ export const translations = {
     "category.Valentine's Day": "Valentine's Day",
     "category.Anniversary": "Anniversary",
     "category.Birthday": "Birthday",
-    "category.Graduation": "Graduation",
     "category.Baby Shower": "Baby Shower",
+    "category.Graduation": "Graduation",
 
     // Testimonials
     "testimonials.badge": "Loved by customers",
@@ -458,8 +458,8 @@ export const translations = {
     "category.Valentine's Day": "San Valent\u00edn",
     "category.Anniversary": "Aniversario",
     "category.Birthday": "Cumplea\u00f1os",
-    "category.Graduation": "Graduaci\u00f3n",
     "category.Baby Shower": "Baby Shower",
+    "category.Graduation": "Graduaci\u00f3n",
 
     // Testimonials
 "testimonials.badge": "Amado por nuestros clientes",

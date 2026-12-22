@@ -21,7 +21,7 @@ const NAV_LINKS = [
   { href: "/shop", key: "nav.shop", desktop: true },
   { href: "/#how", key: "nav.how", desktop: true },
   { href: "/#reviews", key: "nav.reviews", desktop: true },
-  { href: "/about", key: "nav.about", desktop: false },
+  { href: "/about", key: "nav.about", desktop: true },
   { href: "/contact", key: "nav.contact", desktop: true },
 ] as const;
 
@@ -51,7 +51,7 @@ export function Header() {
         </Link>
 
         {/* Navigation */}
-        <nav className="hidden items-center gap-10 text-sm md:flex">
+        <nav className="hidden items-center gap-6 whitespace-nowrap text-sm lg:flex xl:gap-10">
           {NAV_LINKS.filter((link) => link.desktop).map((link) => (
             <Link key={link.href} href={link.href} className={DESKTOP_LINK_CLASS}>
               {t(link.key)}
@@ -107,12 +107,12 @@ export function Header() {
             {locale === "es" ? "Personaliza tu cuadro" : "Design your shadow box"}
           </Link>
 
-          {/* Mobile menu (the desktop nav is hidden below md) */}
+          {/* Mobile menu (the desktop nav is hidden below lg) */}
           <Sheet>
             <SheetTrigger asChild>
               <button
                 type="button"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-background shadow-sm transition hover:bg-muted md:hidden"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-background shadow-sm transition hover:bg-muted lg:hidden"
                 aria-label={es ? "Abrir menú" : "Open menu"}
               >
                 <Menu className="h-5 w-5 text-foreground" />
