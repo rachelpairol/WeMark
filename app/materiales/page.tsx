@@ -3,7 +3,8 @@ import { Footer } from "@/components/footer"
 import { MaterialsContent } from "./content"
 
 export const metadata = {
-  title: "Mis materiales para manualidades | WeMark",
+  title: "Mis materiales para manualidades",
+  alternates: { canonical: "/materiales" },
   description:
     "Las herramientas y materiales que usamos para hacer cuadros con rosas de papel, tarjetas, camisetas y regalos sorpresa: máquina de corte, cartulina, vinilo, globos y más.",
 }
