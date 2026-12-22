@@ -23,10 +23,7 @@ export function ServicesTeaser() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <span className="inline-block rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-primary">
-              {es ? "Papelería Creativa" : "Creative Stationery"}
-            </span>
-            <h2 className="mt-5 font-serif text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl leading-tight">
+            <h2 className="font-serif text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl leading-tight">
               {es ? "Todo lo que se puede hacer con papel" : "Everything that can be made with paper"}
             </h2>
             <p className="mt-4 text-muted-foreground leading-relaxed sm:text-lg">

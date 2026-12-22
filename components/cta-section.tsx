@@ -4,6 +4,8 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { ArrowRight } from "lucide-react"
 import { useI18n } from "@/lib/i18n"
+import { whatsappLink } from "@/lib/whatsapp"
+import { WhatsAppIcon } from "@/components/whatsapp-icon"
 
 export function CTASection() {
   const { t } = useI18n()
@@ -13,11 +15,7 @@ export function CTASection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-3xl bg-primary/8 px-6 py-16 text-center shadow-sm sm:px-12 sm:py-20">
           <div className="relative z-10 mx-auto max-w-3xl">
-            <span className="inline-block rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-primary">
-              Ready to create something meaningful?
-            </span>
-
-            <h2 className="mt-6 font-serif text-3xl font-bold leading-tight text-foreground sm:text-4xl lg:text-5xl text-balance">
+            <h2 className="font-serif text-3xl font-bold leading-tight text-foreground sm:text-4xl lg:text-5xl text-balance">
               {t("finalCta.title")}
             </h2>
 
@@ -25,7 +23,7 @@ export function CTASection() {
               {t("finalCta.subtitle")}
             </p>
 
-            <div className="mt-10 flex justify-center">
+            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button
                 asChild
                 size="lg"
@@ -36,10 +34,21 @@ export function CTASection() {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="gap-2 bg-background text-base font-semibold border-[#128C7E]/40 hover:bg-[#25D366]/10 hover:text-foreground transition-all duration-200 hover:-translate-y-[2px] hover:shadow-xl"
+              >
+                <a href={whatsappLink(t("hero.cta.whatsappMessage"))} target="_blank" rel="noopener noreferrer">
+                  <WhatsAppIcon className="h-5 w-5 text-[#128C7E]" />
+                  {t("finalCta.whatsapp")}
+                </a>
+              </Button>
             </div>
 
             <p className="mt-4 text-sm text-muted-foreground">
-              Handmade with care • Personalized for your story • Gift-ready packaging
+              {t("finalCta.trust")}
             </p>
           </div>
 
