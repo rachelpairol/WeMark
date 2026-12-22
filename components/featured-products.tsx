@@ -34,10 +34,7 @@ export function FeaturedProducts() {
         {/* Header */}
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <span className="inline-block rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-primary">
-              {es ? "Lo Más Popular" : "Our Best Sellers"}
-            </span>
-            <h2 className="mt-5 font-serif text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl leading-tight text-balance">
+            <h2 className="font-serif text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl leading-tight text-balance">
               {es ? "Creaciones que enamoran" : "Creations you'll love"}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -62,12 +59,15 @@ export function FeaturedProducts() {
           {featured.map((item) => {
             if (item.kind === "product") {
               const p = item.data
+              const name = es ? p.nameEs ?? p.name : p.name
+              const description = es ? p.descriptionEs ?? p.description : p.description
+              const category = t(`category.${p.category}` as Parameters<typeof t>[0])
               return (
                 <div key={p.id} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-[4px] hover:shadow-xl">
                   <Link href={`/product/${p.id}`} className="relative aspect-[4/4.2] overflow-hidden bg-muted">
                     <Image
                       src={p.image || "/placeholder.svg"}
-                      alt={p.name}
+                      alt={name}
                       fill
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -76,15 +76,15 @@ export function FeaturedProducts() {
                   </Link>
                   <div className="flex flex-1 flex-col p-5">
                     <span className="inline-flex w-fit rounded-full bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">
-                      {p.category}
+                      {category}
                     </span>
                     <Link href={`/product/${p.id}`}>
                       <h3 className="mt-3 font-serif text-xl font-semibold leading-snug text-foreground transition-colors hover:text-primary">
-                        {p.name}
+                        {name}
                       </h3>
                     </Link>
                     <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-                      {p.description}
+                      {description}
                     </p>
                     <div className="mt-auto flex items-center justify-between pt-5">
                       <span className="text-2xl font-serif font-bold text-foreground">${p.price}</span>

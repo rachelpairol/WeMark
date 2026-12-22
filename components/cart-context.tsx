@@ -6,10 +6,12 @@ import { MAX_LINE_QUANTITY, type PricedConfig } from "@/lib/pricing"
 export interface Product {
   id: string
   name: string
+  nameEs?: string
   price: number
   image: string
   category: string
   description: string
+  descriptionEs?: string
   // Options that determine the price of a configurator item; the server
   // recomputes the price from these (see lib/pricing.ts).
   config?: PricedConfig
