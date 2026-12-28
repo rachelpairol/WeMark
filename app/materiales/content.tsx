@@ -86,7 +86,7 @@ export function MaterialsContent() {
         <p className="text-sm text-muted-foreground">
           {es ? "¿Ya tienes tus materiales? Calcula cuánto cobrar con nuestra " : "Got your materials? Work out what to charge with our "}
           <Link href="/calculadora" className="font-semibold text-primary hover:underline">
-            {es ? "calculadora de precios gratis" : "free pricing calculator"}
+            {es ? "app gratis WeCraftly" : "free WeCraftly app"}
           </Link>
           {es ? ", o " : ", or "}
           <Link href="/shop" className="font-semibold text-primary hover:underline">
