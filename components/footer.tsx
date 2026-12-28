@@ -55,7 +55,7 @@ export function Footer() {
             <ul className="md:space-y-1">
               <li>
                 <Link href="/calculadora" className="inline-flex min-h-[44px] items-center text-sm text-muted-foreground hover:text-primary transition-colors md:min-h-0 md:py-1">
-                  {es ? "Calculadora de precios (gratis)" : "Free pricing calculator"}
+                  {es ? "Calculadora de precios: WeCraftly" : "Pricing calculator: WeCraftly"}
                 </Link>
               </li>
               <li>
