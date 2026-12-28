@@ -7,6 +7,7 @@ import { CartProvider } from "@/components/cart-context"
 import { I18nProvider } from "@/lib/i18n"
 import { PhotosProvider } from "@/lib/photos-context"
 import { WhatsAppButton } from "@/components/whatsapp-button"
+import { SITE_URL } from "@/lib/site"
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -20,10 +21,22 @@ const nunito = Nunito({
   variable: "--font-sans",
 })
 
+const description =
+  "Regalos personalizados hechos a mano en el sur de Florida: cuadros con rosas de papel, desayunos sorpresa, tarjetas, recuerditos, cajas y sobres. Handmade personalized gifts."
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "WeMark | Personalized Gifts & Creative Stationery",
-  description:
-    "Handmade personalized gifts: shadow box frames with paper roses, surprise breakfasts, cards and invitations, event favors, custom boxes and envelopes.",
+  description,
+  openGraph: {
+    type: "website",
+    siteName: "WeMark",
+    title: "WeMark | Regalos personalizados hechos a mano",
+    description,
+    locale: "es_US",
+    alternateLocale: "en_US",
+  },
+  twitter: { card: "summary_large_image" },
 }
 
 export default function RootLayout({

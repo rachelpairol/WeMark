@@ -84,7 +84,7 @@ export const translations = {
     "productDetail.detail2":
       "Presented in an elegant white gift box with satin ribbon",
     "productDetail.detail3": "Customizable with your personal message",
-    "productDetail.detail4": 'Approximate size: 10" x 10" shadow box',
+    "productDetail.detail4": 'Size: 12" x 12" (30 x 30 cm)',
 
     // Cart
     "cart.title": "Shopping Cart",
@@ -345,7 +345,7 @@ export const translations = {
     "productDetail.detail2":
       "Presentado en una elegante caja de regalo blanca con cinta de sat\u00e9n",
     "productDetail.detail3": "Personalizable con tu mensaje personal",
-    "productDetail.detail4": "Tama\u00f1o aproximado: 25cm x 25cm shadow box",
+    "productDetail.detail4": "Tama\u00f1o: 12 x 12 pulgadas (30 x 30 cm)",
 
     // Cart
     "cart.title": "Carrito de Compras",
