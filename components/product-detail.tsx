@@ -13,7 +13,10 @@ import type { Product } from "@/components/cart-context"
 
 export function ProductDetail({ product }: { product: Product }) {
   const { addToCart } = useCart()
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
+  const es = locale === "es"
+  const name = es && product.nameEs ? product.nameEs : product.name
+  const description = es && product.descriptionEs ? product.descriptionEs : product.description
   const [customization, setCustomization] = useState("")
   const [added, setAdded] = useState(false)
 
@@ -40,7 +43,7 @@ export function ProductDetail({ product }: { product: Product }) {
         <div className="relative aspect-square overflow-hidden rounded-xl bg-secondary/20">
           <Image
             src={product.image || "/placeholder.svg"}
-            alt={product.name}
+            alt={name}
             fill
             className="object-cover"
             sizes="(max-width: 1024px) 100vw, 50vw"
@@ -54,13 +57,13 @@ export function ProductDetail({ product }: { product: Product }) {
             {t(categoryKey)}
           </span>
           <h1 className="mt-2 font-serif text-3xl font-bold text-foreground sm:text-4xl text-balance">
-            {product.name}
+            {name}
           </h1>
           <p className="mt-2 text-3xl font-serif font-bold text-foreground">
             ${product.price}
           </p>
           <p className="mt-6 text-muted-foreground leading-relaxed">
-            {product.description}
+            {description}
           </p>
 
           {/* Customization */}

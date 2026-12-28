@@ -10,7 +10,10 @@ import type { Product } from "@/components/cart-context"
 
 export function ProductCard({ product }: { product: Product }) {
   const { addToCart } = useCart()
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
+  const es = locale === "es"
+  const name = es && product.nameEs ? product.nameEs : product.name
+  const description = es && product.descriptionEs ? product.descriptionEs : product.description
 
   const categoryKey = `category.${product.category}` as Parameters<typeof t>[0]
 
@@ -22,7 +25,7 @@ export function ProductCard({ product }: { product: Product }) {
       >
         <Image
           src={product.image || "/placeholder.svg"}
-          alt={product.name}
+          alt={name}
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-105"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -37,12 +40,12 @@ export function ProductCard({ product }: { product: Product }) {
 
         <Link href={`/product/${product.id}`}>
           <h3 className="mt-3 font-serif text-xl font-semibold leading-snug text-foreground transition-colors hover:text-primary">
-            {product.name}
+            {name}
           </h3>
         </Link>
 
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-          {product.description}
+          {description}
         </p>
 
         <div className="mt-auto flex items-center justify-between pt-5">
