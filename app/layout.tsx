@@ -8,6 +8,7 @@ import { I18nProvider } from "@/lib/i18n"
 import { PhotosProvider } from "@/lib/photos-context"
 import { WhatsAppButton } from "@/components/whatsapp-button"
 import { SITE_URL } from "@/lib/site"
+import { DocumentTitle } from "@/components/document-title"
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -52,6 +53,7 @@ export default function RootLayout({
       </head>
       <body className={`${cormorant.variable} ${nunito.variable} font-sans antialiased`}>
         <I18nProvider>
+          <DocumentTitle />
           <CartProvider>
             <PhotosProvider>
               {children}
