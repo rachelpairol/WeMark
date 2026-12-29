@@ -153,7 +153,7 @@ function PhotoGallery({
         {view.badge && <Badge badge={view.badge} />}
       </div>
       {photos.length > 1 && (
-        <div className={`grid ${photos.length > 4 ? "grid-cols-5 gap-2" : "grid-cols-4 gap-3"} ${thumbsClass}`}>
+        <div className={`grid ${photos.length > 10 ? "grid-cols-6 gap-1.5" : photos.length > 8 ? "grid-cols-5 gap-1.5" : photos.length > 6 ? "grid-cols-4 gap-2" : photos.length > 5 ? "grid-cols-6 gap-1.5" : photos.length > 4 ? "grid-cols-5 gap-2" : "grid-cols-4 gap-3"} ${thumbsClass}`}>
           {photos.map((src, i) => (
             <button
               key={src}
