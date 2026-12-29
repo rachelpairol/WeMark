@@ -31,7 +31,7 @@ export const services: Service[] = [
     description: "Surprise breakfast trays and gift sets with balloon décor, plush toys and personalized details. For birthdays, anniversaries and special dates — for him, for her, for anyone.",
     descriptionEs: "Desayunos sorpresa y sets de regalo con globos, peluches y detalles personalizados. Para cumpleaños, aniversarios y fechas especiales — para él, para ella, para quien quieras sorprender.",
     image: "/Images/regalo-sorpresa-aniversario.webp",
-    gallery: ["/Images/regalo-te-amo-mama.webp", "/Images/regalo-rosas-globo.webp", "/Images/regalo-cumpleanos-perfume.webp", "/Images/regalo-elefante-rosa.webp"],
+    gallery: ["/Images/regalo-te-amo-mama.webp", "/Images/regalo-rosas-globo.webp", "/Images/regalo-cumpleanos-perfume.webp", "/Images/regalo-globo-elefante.webp", "/Images/regalo-elefante-rosa.webp"],
     details: [
       "Surprise breakfast trays",
       "Personalized balloons & bubble balloons",
