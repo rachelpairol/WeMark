@@ -4,6 +4,7 @@ import { Footer } from "@/components/footer"
 import { SuccessContent } from "./success-content"
 
 export const metadata = {
+  robots: { index: false, follow: false },
   title: "Order Confirmed | WeMark",
   description: "Your WeMark order has been confirmed.",
 }

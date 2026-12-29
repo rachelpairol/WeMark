@@ -3,6 +3,7 @@ import { Footer } from "@/components/footer"
 import { CheckoutForm } from "@/components/checkout-form"
 
 export const metadata = {
+  robots: { index: false, follow: false },
   title: "Checkout | WeMark",
   description: "Complete your WeMark order.",
 }
