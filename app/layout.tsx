@@ -1,6 +1,6 @@
 import React from "react"
 import type { Metadata } from "next"
-import { Cormorant_Garamond, Nunito } from "next/font/google"
+import localFont from "next/font/local"
 
 import "./globals.css"
 import { CartProvider } from "@/components/cart-context"
@@ -10,16 +10,20 @@ import { WhatsAppButton } from "@/components/whatsapp-button"
 import { SITE_URL } from "@/lib/site"
 import { DocumentTitle } from "@/components/document-title"
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// Fonts are bundled with the site (Latin variable files from Google Fonts, weights 400–700)
+// so builds never depend on downloading them from Google.
+const cormorant = localFont({
+  src: "./fonts/cormorant-garamond.woff2",
+  weight: "400 700",
   variable: "--font-serif",
+  display: "swap",
 })
 
-const nunito = Nunito({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const nunito = localFont({
+  src: "./fonts/nunito.woff2",
+  weight: "400 700",
   variable: "--font-sans",
+  display: "swap",
 })
 
 const description =
